@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>移动活动助手</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b5bdb'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E7%A7%BB%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="/api/manifest.json">
+  <link rel="stylesheet" href="styles.css?v=4.4.6">
+</head>
+<body>
+
+<!-- ==================== 登录 ==================== -->
+<div id="login-screen" class="login-screen" hidden>
+  <div class="login-card">
+    <div class="login-logo" data-ic="zap"></div>
+    <h1>移动活动助手</h1>
+    <p class="login-sub">一次验证码，全自动托管运行</p>
+    <form id="login-form" class="login-form">
+      <label class="field"><span>账号</span><input class="input" id="login-user" autocomplete="username" placeholder="请输入账号"></label>
+      <label class="field"><span>密码</span><input class="input" id="login-password" type="password" autocomplete="current-password" placeholder="请输入密码"></label>
+      <label class="check-line"><input type="checkbox" id="login-remember" checked><span>保持登录</span></label>
+      <div class="login-error" id="login-error" hidden></div>
+      <button class="btn primary block" id="login-submit" type="submit">进入控制台</button>
+    </form>
+    <div class="login-guide">
+      <div class="login-guide-title">只需抓一次包，后续验证码登录即可</div>
+      <ol class="login-guide-steps">
+        <li>手机装抓包工具（小黄鸟 / HttpCanary），打开中国移动 App 停留 15 秒</li>
+        <li>导出含 <code>client.app.coc.10086.cn</code> 登录请求的 HAR / 当天日志</li>
+        <li>登录后进入「我的 → 账号 → 解析并同步会话」上传一次，自动保存设备档案</li>
+      </ol>
+      <p class="login-guide-note">之后掉线、自动续期或新增账号，只需手机号 + 验证码即可复用这台设备，解锁全部活动，无需再抓包。</p>
+    </div>
+    <p class="login-foot">凭证与日志仅保存在你的服务器本地</p>
+  </div>
+</div>
+
+<!-- ==================== 主体 ==================== -->
+<div id="app" hidden>
+
+  <!-- 桌面左侧细导航栏 -->
+  <aside class="rail" id="rail">
+    <div class="rail-brand" title="移动活动助手"><span class="brand-mark" data-ic="zap"></span></div>
+    <nav class="rail-nav">
+      <button class="rail-item active user-only" data-view="home" title="首页"><span data-ic="home"></span><small>首页</small></button>
+      <button class="rail-item user-only" data-view="tasks" title="任务"><span data-ic="list"></span><small>任务</small><em id="rail-tasks"></em></button>
+      <button class="rail-item user-only" data-view="feed" title="动态"><span data-ic="activity"></span><small>动态</small><i id="rail-hot" hidden></i></button>
+      <button class="rail-item user-only" data-view="me" title="我的"><span data-ic="sliders"></span><small>我的</small><i id="rail-dot" hidden></i></button>
+      <button class="rail-item admin-only" data-admin-tab="users" title="用户管理" hidden><span data-ic="users"></span><small>用户</small></button>
+      <button class="rail-item admin-only" data-admin-tab="scripts" title="上传脚本" hidden><span data-ic="upload"></span><small>脚本</small></button>
+      <button class="rail-item admin-only" data-admin-tab="notify" title="推送渠道" hidden><span data-ic="bell"></span><small>推送</small></button>
+      <button class="rail-item admin-only" data-admin-tab="system" title="系统设置" hidden><span data-ic="sliders"></span><small>设置</small></button>
+    </nav>
+    <div class="rail-foot">
+      <button class="rail-item" id="theme-btn" title="切换主题"><span data-ic="moon"></span><small>主题</small></button>
+      <button class="rail-item" id="logout-btn" title="退出登录"><span data-ic="logout"></span><small>退出</small></button>
+    </div>
+  </aside>
+
+  <div class="shell">
+    <header class="topbar" id="topbar">
+      <div class="top-left">
+        <h1 id="page-title">首页</h1>
+        <span class="top-sub" id="page-sub"></span>
+      </div>
+      <div class="top-right">
+        <span class="role-badge" id="role-badge" hidden></span>
+        <span class="live" id="conn"><i></i><b id="conn-text">已连接</b></span>
+        <button class="icon-btn" id="bell-btn" title="消息通知" aria-label="消息通知">
+          <span data-ic="bell"></span><i class="dot" id="bell-dot" hidden></i>
+        </button>
+        <button class="icon-btn" id="refresh-btn" title="刷新" aria-label="刷新"><span data-ic="refresh"></span></button>
+        <div class="user-menu" id="user-menu">
+          <button class="avatar-btn" id="avatar-btn" title="账户菜单" aria-label="账户菜单"><span id="avatar-char">A</span></button>
+          <div class="user-dropdown" id="user-dropdown" hidden>
+            <div class="ud-head">
+              <span class="ud-avatar" id="ud-avatar">A</span>
+              <div class="ud-meta"><b id="ud-user">—</b><small id="ud-role">用户端</small></div>
+            </div>
+            <button class="ud-item" data-ud="password">修改密码</button>
+            <button class="ud-item" data-ud="theme">切换主题</button>
+            <button class="ud-item danger" data-ud="logout">退出登录</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="alert-strip" class="alert-strip" hidden></div>
+
+    <main class="main" id="main">
+      <section class="view" id="view-home" data-view="home"></section>
+      <section class="view" id="view-tasks" data-view="tasks" hidden></section>
+      <section class="view" id="view-feed" data-view="feed" hidden></section>
+      <section class="view" id="view-me" data-view="me" hidden></section>
+    </main>
+
+    <nav class="tabbar" id="tabbar">
+      <button class="tab-item active user-only" data-view="home"><span data-ic="home"></span><small>首页</small></button>
+      <button class="tab-item user-only" data-view="tasks"><span data-ic="list"></span><small>任务</small></button>
+      <button class="tab-item user-only" data-view="feed"><span data-ic="activity"></span><small>动态</small><i id="tab-hot" hidden></i></button>
+      <button class="tab-item user-only" data-view="me"><span data-ic="sliders"></span><small>我的</small><i id="tab-dot" hidden></i></button>
+      <button class="tab-item admin-only" data-admin-tab="users" hidden><span data-ic="users"></span><small>用户</small></button>
+      <button class="tab-item admin-only" data-admin-tab="scripts" hidden><span data-ic="upload"></span><small>脚本</small></button>
+      <button class="tab-item admin-only" data-admin-tab="notify" hidden><span data-ic="bell"></span><small>推送</small></button>
+      <button class="tab-item admin-only" data-admin-tab="system" hidden><span data-ic="sliders"></span><small>设置</small></button>
+    </nav>
+  </div>
+</div>
+
+<!-- ==================== 日志抽屉 ==================== -->
+<div class="drawer-scrim" id="drawer-scrim" hidden></div>
+<div class="drawer" id="log-drawer" hidden>
+  <div class="drawer-head">
+    <div class="drawer-title"><h3 id="log-title">运行日志</h3><span id="log-sub"></span></div>
+    <div class="drawer-actions">
+      <button class="icon-btn" id="log-copy" title="复制日志"><span data-ic="copy"></span></button>
+      <button class="icon-btn" id="log-download" title="下载日志"><span data-ic="download"></span></button>
+      <button class="icon-btn" id="drawer-close" title="关闭"><span data-ic="x"></span></button>
+    </div>
+  </div>
+  <div class="drawer-tools">
+    <input class="input sm" id="log-filter" placeholder="过滤日志关键字…">
+    <label class="switch-line"><input type="checkbox" id="log-follow" checked><span>自动滚动</span></label>
+    <button class="btn sm danger" id="log-cancel" hidden>终止</button>
+  </div>
+  <div class="log-body" id="log-body"></div>
+</div>
+
+<!-- ==================== 确认弹窗 ==================== -->
+<div class="modal-mask" id="modal" hidden>
+  <div class="modal-card">
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modal-cancel">取消</button>
+      <button class="btn primary" id="modal-ok">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 修改密码弹窗 ==================== -->
+<div class="modal-mask" id="pwd-mask" hidden>
+  <div class="modal-card pwd-card">
+    <h3>修改密码</h3>
+    <form id="pwd-form" class="pwd-form">
+      <label>当前密码<input class="input" name="old_password" id="pwd-old" type="password" autocomplete="current-password" required></label>
+      <label>新密码<input class="input" name="new_password" type="password" autocomplete="new-password" placeholder="至少 6 位" required></label>
+      <label>确认新密码<input class="input" name="confirm_password" type="password" autocomplete="new-password" required></label>
+      <div class="login-error" id="pwd-error" hidden></div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="pwd-cancel" type="button">取消</button>
+        <button class="btn primary" type="submit">保存新密码</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== 管理员重置用户密码弹窗 ==================== -->
+<div class="modal-mask" id="upwd-mask" hidden>
+  <div class="modal-card pwd-card">
+    <h3 id="upwd-title">重置用户密码</h3>
+    <form id="upwd-form" class="pwd-form">
+      <label>新密码<input class="input" id="upwd-new" type="password" autocomplete="new-password" placeholder="至少 6 位" required></label>
+      <label>确认新密码<input class="input" id="upwd-confirm" type="password" autocomplete="new-password" required></label>
+      <div class="login-error" id="upwd-error" hidden></div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="upwd-cancel" type="button">取消</button>
+        <button class="btn primary" type="submit">更新密码</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js?v=4.4.6"></script>
+</body>
+</html>

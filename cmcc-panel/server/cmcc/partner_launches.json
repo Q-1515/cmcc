@@ -1,0 +1,1317 @@
+{
+  "source_sha256": "cd6d181425bece683dfd9ce9b1336767c97fa755a56c6adb965deeb8e13fa554",
+  "launch_marker": "__SERVER_LAUNCH_TICKET__",
+  "task_marker": "__CURRENT_TASK_ID__",
+  "partners": {
+    "didi": {
+      "ios": {
+        "web_urls": [
+          "https://v.didi.cn/G80RoJ5?third_source=yidong&third_token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "OneTravel://router/page/web?url=https%3A%2F%2Fv.didi.cn%2FWPd99Lo%3Fdchn%3DWPd99Lo%26entrance_channel%3D7227880505%26third_token%3D__SERVER_LAUNCH_TICKET__%26third_source%3Dyidong%26banner%3D1%26channel%3D7227880505%26channel_id%3D7227880505&backtext=%E8%BF%94%E5%9B%9E%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8app&backurl=https%3A%2F%2Fh.app.coc.10086.cn%2Factivity%2Ftransit%2FtransferDownload.html%3FtargetURL%3Dhttps%253A%252F%252Fwx.10086.cn%252Fqwhdhub%252Fqwhdmark%252F1021122301%253Ftouch_id%253DJTST_P00000004909%2526yx%253DJHQD9999999999%26pageId%3D99992208171810158%26channelId%3DP00000004909&isrebound=1&dchn=WPd99Lo&banner=1&reboundchannelid=7227880505",
+            "package": "com.sdu.didi.psnger",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://v.didi.cn/G80RoJ5?third_source=yidong&third_token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "OneTravel://router/page/web?url=https%3A%2F%2Fv.didi.cn%2FWPd99Lo%3Fdchn%3DWPd99Lo%26entrance_channel%3D7227880505%26third_token%3D__SERVER_LAUNCH_TICKET__%26third_source%3Dyidong%26banner%3D1%26channel%3D7227880505%26channel_id%3D7227880505&backtext=%E8%BF%94%E5%9B%9E%E4%B8%AD%E5%9B%BD%E7%A7%BB%E5%8A%A8app&backurl=https%3A%2F%2Fh.app.coc.10086.cn%2Factivity%2Ftransit%2FtransferDownload.html%3FtargetURL%3Dhttps%253A%252F%252Fwx.10086.cn%252Fqwhdhub%252Fqwhdmark%252F1021122301%253Ftouch_id%253DJTST_P00000004909%2526yx%253DJHQD9999999999%26pageId%3D99992208171810158%26channelId%3DP00000004909&isrebound=1&dchn=WPd99Lo&banner=1&reboundchannelid=7227880505",
+            "package": "com.sdu.didi.psnger",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "babafarm": {
+      "ios": {
+        "web_urls": [
+          "https://render.alipay.com/p/s/i/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FappId%3D20000067%26sceneCode%3DKF_HZHD%26chInfo%3Dch_yidong%26subSceneCode%3Dyidong_babafarm_0820%26pikshemo%3DYES%26url%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252F180020570000012230%252Findex.html%253F%2526df%253Dparams%2526sceneCode%253Dyidong_babafarm_0820%2526chInfo%253Dch_yidong%2526channel%253D4%2526cToken%253D__SERVER_LAUNCH_TICKET__&alipayAppdonwlaodPlanId=79e9d6d6b557472691f2e756c9208967"
+        ],
+        "native": [
+          {
+            "scheme": "alipays://platformapi/startapp?appId=20000067&sceneCode=KF_HZHD&chInfo=ch_yidong&subSceneCode=yidong_babafarm_0820&pikshemo=YES&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fc%2F180020570000012230%2Findex.html%3F%26df%3Dparams%26sceneCode%3Dyidong_babafarm_0820%26chInfo%3Dch_yidong%26channel%3D4%26cToken%3D__SERVER_LAUNCH_TICKET__&alipayAppdonwlaodPlanId=79e9d6d6b557472691f2e756c9208967",
+            "package": "com.eg.android.AlipayGphone",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://render.alipay.com/p/s/i/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FappId%3D20000067%26sceneCode%3DKF_HZHD%26chInfo%3Dch_yidong%26subSceneCode%3Dyidong_babafarm_0820%26pikshemo%3DYES%26url%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252F180020570000012230%252Findex.html%253F%2526df%253Dparams%2526sceneCode%253Dyidong_babafarm_0820%2526chInfo%253Dch_yidong%2526channel%253D4%2526cToken%253D__SERVER_LAUNCH_TICKET__&alipayAppdonwlaodPlanId=79e9d6d6b557472691f2e756c9208967"
+        ],
+        "native": [
+          {
+            "scheme": "alipays://platformapi/startapp?appId=20000067&sceneCode=KF_HZHD&chInfo=ch_yidong&subSceneCode=yidong_babafarm_0820&pikshemo=YES&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fc%2F180020570000012230%2Findex.html%3F%26df%3Dparams%26sceneCode%3Dyidong_babafarm_0820%26chInfo%3Dch_yidong%26channel%3D4%26cToken%3D__SERVER_LAUNCH_TICKET__&alipayAppdonwlaodPlanId=79e9d6d6b557472691f2e756c9208967",
+            "package": "com.eg.android.AlipayGphone",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "alipay_mysl": {
+      "ios": {
+        "web_urls": [
+          "https://render.alipay.com/p/s/i/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FappId%3D20000067%26sceneCode%3DKF_HZHD%26chInfo%3Dch_yidong%26subSceneCode%3Dyidong_antocean_1127%26pikshemo%3DYES%26url%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252F180020570000012230%252Findex.html%253F%2526df%253Dparams%2526sceneCode%253Dyidong_antocean_1127%2526chInfo%253Dch_yidong%2526channel%253D4%2526cToken%253D__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "alipays://platformapi/startapp?appId=20000067&sceneCode=KF_HZHD&chInfo=ch_yidong&subSceneCode=yidong_antocean_1127&pikshemo=YES&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fc%2F180020570000012230%2Findex.html%3F%26df%3Dparams%26sceneCode%3Dyidong_antocean_1127%26chInfo%3Dch_yidong%26channel%3D4%26cToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.eg.android.AlipayGphone",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://render.alipay.com/p/s/i/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FappId%3D20000067%26sceneCode%3DKF_HZHD%26chInfo%3Dch_yidong%26subSceneCode%3Dyidong_antocean_1127%26pikshemo%3DYES%26url%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252F180020570000012230%252Findex.html%253F%2526df%253Dparams%2526sceneCode%253Dyidong_antocean_1127%2526chInfo%253Dch_yidong%2526channel%253D4%2526cToken%253D__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "alipays://platformapi/startapp?appId=20000067&sceneCode=KF_HZHD&chInfo=ch_yidong&subSceneCode=yidong_antocean_1127&pikshemo=YES&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fc%2F180020570000012230%2Findex.html%3F%26df%3Dparams%26sceneCode%3Dyidong_antocean_1127%26chInfo%3Dch_yidong%26channel%3D4%26cToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.eg.android.AlipayGphone",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "alipay_myslnew": {
+      "ios": {
+        "web_urls": [
+          "https://render.alipay.com/p/s/i/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FappId%3D20000067%26sceneCode%3DKF_HZHD%26chInfo%3Dch_yidong%26subSceneCode%3Dyidong_antforest_0417%26pikshemo%3DYES%26url%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252F180020570000012230%252Findex.html%253F%2526df%253Dparams%2526sceneCode%253Dyidong_antforest_0417%2526chInfo%253Dch_yidong%2526channel%253D4%2526cToken%253D__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "alipays://platformapi/startapp?appId=20000067&sceneCode=KF_HZHD&chInfo=ch_yidong&subSceneCode=yidong_antforest_0417&pikshemo=YES&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fc%2F180020570000012230%2Findex.html%3F%26df%3Dparams%26sceneCode%3Dyidong_antforest_0417%26chInfo%3Dch_yidong%26channel%3D4%26cToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.eg.android.AlipayGphone",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://render.alipay.com/p/s/i/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FappId%3D20000067%26sceneCode%3DKF_HZHD%26chInfo%3Dch_yidong%26subSceneCode%3Dyidong_antforest_0417%26pikshemo%3DYES%26url%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252F180020570000012230%252Findex.html%253F%2526df%253Dparams%2526sceneCode%253Dyidong_antforest_0417%2526chInfo%253Dch_yidong%2526channel%253D4%2526cToken%253D__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "alipays://platformapi/startapp?appId=20000067&sceneCode=KF_HZHD&chInfo=ch_yidong&subSceneCode=yidong_antforest_0417&pikshemo=YES&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fc%2F180020570000012230%2Findex.html%3F%26df%3Dparams%26sceneCode%3Dyidong_antforest_0417%26chInfo%3Dch_yidong%26channel%3D4%26cToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.eg.android.AlipayGphone",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "alipay_myzy": {
+      "ios": {
+        "web_urls": [
+          "https://render.alipay.com/p/s/i/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FappId%3D20000067%26sceneCode%3DKF_HZHD%26chInfo%3Dch_yidong%26subSceneCode%3Dyidong_antfarm_1127%26pikshemo%3DYES%26url%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252F180020570000012230%252Findex.html%253F%2526df%253Dparams%2526sceneCode%253Dyidong_antfarm_1127%2526chInfo%253Dch_yidong%2526channel%253D4%2526cToken%253D__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "alipays://platformapi/startapp?appId=20000067&sceneCode=KF_HZHD&chInfo=ch_yidong&subSceneCode=yidong_antfarm_1127&pikshemo=YES&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fc%2F180020570000012230%2Findex.html%3F%26df%3Dparams%26sceneCode%3Dyidong_antfarm_1127%26chInfo%3Dch_yidong%26channel%3D4%26cToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.eg.android.AlipayGphone",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://render.alipay.com/p/s/i/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FappId%3D20000067%26sceneCode%3DKF_HZHD%26chInfo%3Dch_yidong%26subSceneCode%3Dyidong_antfarm_1127%26pikshemo%3DYES%26url%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252F180020570000012230%252Findex.html%253F%2526df%253Dparams%2526sceneCode%253Dyidong_antfarm_1127%2526chInfo%253Dch_yidong%2526channel%253D4%2526cToken%253D__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "alipays://platformapi/startapp?appId=20000067&sceneCode=KF_HZHD&chInfo=ch_yidong&subSceneCode=yidong_antfarm_1127&pikshemo=YES&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fc%2F180020570000012230%2Findex.html%3F%26df%3Dparams%26sceneCode%3Dyidong_antfarm_1127%26chInfo%3Dch_yidong%26channel%3D4%26cToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.eg.android.AlipayGphone",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "alipay_hy": {
+      "ios": {
+        "web_urls": [
+          "https://render.alipay.com/p/s/i/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FappId%3D20000067%26sceneCode%3DKF_HZHD%26chInfo%3Dch_yidong%26subSceneCode%3Dyidong_membertask_1122%26pikshemo%3DYES%26url%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252F180020570000012230%252Findex.html%253F%2526df%253Dparams%2526sceneCode%253Dyidong_membertask_1122%2526chInfo%253Dch_yidong%2526channel%253D4%2526cToken%253D__SERVER_LAUNCH_TICKET__&alipayAppdonwlaodPlanId=039b24fc3e51441390602a6555f97c95"
+        ],
+        "native": [
+          {
+            "scheme": "alipays://platformapi/startapp?appId=20000067&sceneCode=KF_HZHD&chInfo=ch_yidong&subSceneCode=yidong_membertask_1122&pikshemo=YES&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fc%2F180020570000012230%2Findex.html%3F%26df%3Dparams%26sceneCode%3Dyidong_membertask_1122%26chInfo%3Dch_yidong%26channel%3D4%26cToken%3D__SERVER_LAUNCH_TICKET__&alipayAppdonwlaodPlanId=039b24fc3e51441390602a6555f97c95",
+            "package": "com.eg.android.AlipayGphone",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://render.alipay.com/p/s/i/?scheme=alipays%3A%2F%2Fplatformapi%2Fstartapp%3FappId%3D20000067%26sceneCode%3DKF_HZHD%26chInfo%3Dch_yidong%26subSceneCode%3Dyidong_membertask_1122%26pikshemo%3DYES%26url%3Dhttps%253A%252F%252Frender.alipay.com%252Fp%252Fc%252F180020570000012230%252Findex.html%253F%2526df%253Dparams%2526sceneCode%253Dyidong_membertask_1122%2526chInfo%253Dch_yidong%2526channel%253D4%2526cToken%253D__SERVER_LAUNCH_TICKET__&alipayAppdonwlaodPlanId=039b24fc3e51441390602a6555f97c95"
+        ],
+        "native": [
+          {
+            "scheme": "alipays://platformapi/startapp?appId=20000067&sceneCode=KF_HZHD&chInfo=ch_yidong&subSceneCode=yidong_membertask_1122&pikshemo=YES&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fc%2F180020570000012230%2Findex.html%3F%26df%3Dparams%26sceneCode%3Dyidong_membertask_1122%26chInfo%3Dch_yidong%26channel%3D4%26cToken%3D__SERVER_LAUNCH_TICKET__&alipayAppdonwlaodPlanId=039b24fc3e51441390602a6555f97c95",
+            "package": "com.eg.android.AlipayGphone",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "jdjr": {
+      "ios": {
+        "web_urls": [
+          "https://u3.jr.jd.com/downloadApp/download2v.html?id=9661&activityId=6223&sourceParam=jrmMarketExchange_chinamobile___SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "jdmobile://share?jumpType=8&jumpUrl=https%3A%2F%2Fu.jr.jd.com%2Fuc-fe-wxgrowing%2Fcloudpig%2Findex%2F%3Farouse%3Djdshoujiguan%26channelLV%3Dyidong&channel=default&sourceUrl=8887*qd2023_qudao001&sourceParam=jrmMarketExchange_chinamobile___SERVER_LAUNCH_TICKET__&backurl=cn.10086.app%3A%2F%2Furl%3Dhttps%3A%2F%2Fwx.10086.cn%2Fqwhdhub%2Fqwhdmark%2F1021122301%3FchannelId%3DP00000004887",
+            "package": "com.jd.jrapp",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://u3.jr.jd.com/downloadApp/download2v.html?id=9661&activityId=6223&sourceParam=jrmMarketExchange_chinamobile___SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "jdmobile://share?jumpType=8&jumpUrl=https%3A%2F%2Fu.jr.jd.com%2Fuc-fe-wxgrowing%2Fcloudpig%2Findex%2F%3Farouse%3Djdshoujiguan%26channelLV%3Dyidong&channel=default&sourceUrl=8887*qd2023_qudao001&sourceParam=jrmMarketExchange_chinamobile___SERVER_LAUNCH_TICKET__&backurl=com.greenpoint%3A%2F%2Fandroid.mc10086.activity%3Furl%3Dhttps%3A%2F%2Fwx.10086.cn%2Fqwhdhub%2Fqwhdmark%2F1021122301%3FchannelId%3DP00000004887",
+            "package": "com.jd.jrapp",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "youku": {
+      "ios": {
+        "web_urls": [
+          "https://t.youku.com/yep/page/m/oezugmxrwu?wh_weex=true&isNeedBaseImage=1&refer=kuaishoucpatuiguang_operation.wuming.cc_00009003_000000_famMza_23080100&appSource=zgyd&from=zgyd&cToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "youku://unic?url=https%3A%2F%2Factivity.youku.com%2Fapp%2Fyk-vip-ice%2Fyk-coin%2FHome%3Ffrom%3Dzgyd%26sourceScene%3Dzgyd%26appSource%3Dzgyd%26shouldHideNavigationBar%3D1%26hideNavigatorBar%3Dtrue%26spm%3Da2hau.29525968%26cToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.youku.phone",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://t.youku.com/yep/page/m/oezugmxrwu?wh_weex=true&isNeedBaseImage=1&refer=kuaishoucpatuiguang_operation.wuming.cc_00009003_000000_famMza_23080100&appSource=zgyd&from=zgyd&cToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "youku://unic?url=https%3A%2F%2Factivity.youku.com%2Fapp%2Fyk-vip-ice%2Fyk-coin%2FHome%3Ffrom%3Dzgyd%26sourceScene%3Dzgyd%26appSource%3Dzgyd%26shouldHideNavigationBar%3D1%26hideNavigatorBar%3Dtrue%26spm%3Da2hau.29525968%26cToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.youku.phone",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "ctrip": {
+      "ios": {
+        "web_urls": [
+          "https://m.ctrip.com/webapp/market-app/wechat/wakeupctripcash?allianceid=3982905&sid=24017314&showpassword=1.0%20fz%3A%2F%2310086%23&url=ctrip%3A%2F%2Fwireless%2Fmkt_task%3Fpushcode%3Dtask_zgyd%26allianceid%3D3982905%26sid%3D24017314%26channelCode%3D5ZJ10V4VB1%26thirdapp%3D10086%26token%3D__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "ctrip://wireless/mkt_task?pushcode=task_zgyd&allianceid=3982905&sid=24017314&channelCode=5ZJ10V4VB1&thirdapp=10086&channel_app=49&partner_link=cn.10086.app%3A%2F%2Furl%3Dhttps%253A%252F%252Fwx.10086.cn%252Fqwhdhub%252Fqwhdmark%252F1021122301%253FchannelId%253DP00000004891&token=__SERVER_LAUNCH_TICKET__",
+            "package": "",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://m.ctrip.com/webapp/market-app/wechat/wakeupctripcash?allianceid=3982905&sid=24017314&showpassword=1.0%20fz%3A%2F%2310086%23&url=ctrip%3A%2F%2Fwireless%2Fmkt_task%3Fpushcode%3Dtask_zgyd%26allianceid%3D3982905%26sid%3D24017314%26channelCode%3D5ZJ10V4VB1%26thirdapp%3D10086%26token%3D__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "ctrip://wireless/mkt_task?pushcode=task_zgyd&allianceid=3982905&sid=24017314&channelCode=5ZJ10V4VB1&thirdapp=10086&channel_app=49&partner_link=com.greenpoint%3A%2F%2Fandroid.mc10086.activity&token=__SERVER_LAUNCH_TICKET__",
+            "package": "",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "migu_gd": {
+      "ios": {
+        "web_urls": [
+          "https://plus.migu.cn/c/0f42la?action=%7B%22params%22%3A%7B%22frameID%22%3A%22default-frame%22%2C%22location%22%3A%22OTHER%2320231122103551058%22%2C%22url%22%3A%22https%3A%2F%2Fm.miguvideo.com%2Fmgs%2Fpromotion%2Fsubject%2Fprovince_welfare%2Fprd%2Findex.html%3FpageId%3D9e1e1ba9b7a949ed9ed953a95251a3a5%26cToken%3D__SERVER_LAUNCH_TICKET__%22%7D%2C%22type%22%3A%22JUMP_H5_BY_WEB_VIEW%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "miguvideo://miguvideo?action=%7B%22name%22%3A%22JUMP_H5_BY_WEB_VIEW%22%2C%22type%22%3A%22JUMP_H5_BY_WEB_VIEW%22%2C%22params%22%3A%7B%22androidGoodsCode%22%3A%22%22%2C%22frameId%22%3A%22main-frame%22%2C%22frameID%22%3A%22main-frame%22%2C%22contentId%22%3A%22%22%2C%22contentID%22%3A%22%22%2C%22androidServiceId%22%3A%22%22%2C%22pageId%22%3A%22%22%2C%22pageID%22%3A%22%22%2C%22url%22%3A%22https%3A%2F%2Fm.miguvideo.com%2Fmgs%2Fpromotion%2Fsubject%2Fprovince_welfare%2Fprd%2Findex.html%3FpageId%3D9e1e1ba9b7a949ed9ed953a95251a3a5%26cToken%3D__SERVER_LAUNCH_TICKET__%26platform%3DPLATFORM%22%2C%22path%22%3A%22%22%2C%22extra%22%3A%7B%22is_direct_app%22%3Atrue%7D%2C%22location%22%3A%220fc7beb3b57e451ca0c4dbe28b646d07%23d0f9e3d2ee334ec282918c2de734f04b%230e1ff324420741d4a72712510fc8fefb%22%2C%22circleId%22%3A%22%22%2C%22serviceId%22%3A%22%22%2C%22circleName%22%3A%22%22%2C%22iOSServiceId%22%3A%22%22%2C%22iOSGoodsCode%22%3A%22%22%7D%7D",
+            "package": "com.cmcc.cmvideo",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://plus.migu.cn/c/0f42la?action=%7B%22params%22%3A%7B%22frameID%22%3A%22default-frame%22%2C%22location%22%3A%22OTHER%2320231122103551058%22%2C%22url%22%3A%22https%3A%2F%2Fm.miguvideo.com%2Fmgs%2Fpromotion%2Fsubject%2Fprovince_welfare%2Fprd%2Findex.html%3FpageId%3D9e1e1ba9b7a949ed9ed953a95251a3a5%26cToken%3D__SERVER_LAUNCH_TICKET__%22%7D%2C%22type%22%3A%22JUMP_H5_BY_WEB_VIEW%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "miguvideo://miguvideo?action=%7B%22name%22%3A%22JUMP_H5_BY_WEB_VIEW%22%2C%22type%22%3A%22JUMP_H5_BY_WEB_VIEW%22%2C%22params%22%3A%7B%22androidGoodsCode%22%3A%22%22%2C%22frameId%22%3A%22main-frame%22%2C%22frameID%22%3A%22main-frame%22%2C%22contentId%22%3A%22%22%2C%22contentID%22%3A%22%22%2C%22androidServiceId%22%3A%22%22%2C%22pageId%22%3A%22%22%2C%22pageID%22%3A%22%22%2C%22url%22%3A%22https%3A%2F%2Fm.miguvideo.com%2Fmgs%2Fpromotion%2Fsubject%2Fprovince_welfare%2Fprd%2Findex.html%3FpageId%3D9e1e1ba9b7a949ed9ed953a95251a3a5%26cToken%3D__SERVER_LAUNCH_TICKET__%26platform%3DPLATFORM%22%2C%22path%22%3A%22%22%2C%22extra%22%3A%7B%22is_direct_app%22%3Atrue%7D%2C%22location%22%3A%220fc7beb3b57e451ca0c4dbe28b646d07%23d0f9e3d2ee334ec282918c2de734f04b%230e1ff324420741d4a72712510fc8fefb%22%2C%22circleId%22%3A%22%22%2C%22serviceId%22%3A%22%22%2C%22circleName%22%3A%22%22%2C%22iOSServiceId%22%3A%22%22%2C%22iOSGoodsCode%22%3A%22%22%7D%7D",
+            "package": "com.cmcc.cmvideo",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "kuaishou": {
+      "ios": {
+        "web_urls": [
+          "https://v.m.etoote.com/obtain/exchange?userToken=__SERVER_LAUNCH_TICKET__&obtainTaskId=3xsp84i5idrc4yy"
+        ],
+        "native": [
+          {
+            "scheme": "ksnebula://featured?sceneCode=JSB_YYHZ_CHINAMOBILE_TASK&openFrom=callback_mixed_bm_ba_yyhzhl_nset_jsb_chinamobile_task&userToken=__SERVER_LAUNCH_TICKET__&growth_channel_id=ug_exchange%3Fg_sceneCode%3DJSB_YYHZ_CHINAMOBILE_TASK%26g_userToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.kuaishou.nebula",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://v.m.etoote.com/obtain/exchange?userToken=__SERVER_LAUNCH_TICKET__&obtainTaskId=3xsp84i5idrc4yy"
+        ],
+        "native": [
+          {
+            "scheme": "ksnebula://featured?sceneCode=JSB_YYHZ_CHINAMOBILE_TASK&openFrom=callback_mixed_bm_ba_yyhzhl_nset_jsb_chinamobile_task&userToken=__SERVER_LAUNCH_TICKET__&growth_channel_id=ug_exchange%3Fg_sceneCode%3DJSB_YYHZ_CHINAMOBILE_TASK%26g_userToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.kuaishou.nebula",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "taobao": {
+      "ios": {
+        "web_urls": [
+          "https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?star_id=4777&slk_force_set_request=true&bc_fl_src=yidong_nc1&cToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "tbopen://m.taobao.com/tbopen/index.html?action=ali.open.nav&module=h5&bootImage=0&h5Url=https%3A%2F%2Fpages-fast.m.taobao.com%2Fwow%2Fz%2Fhdwk%2Ftmfarm%2Fbabanongchang%3Fx-ssr%3Dtrue%26disableNav%3DYES%26disableProgress%3DYES%26checkJumpWishTree%3Dtrue%26hd_from%3Dyidongwt%26bc_fl_src%3Dyidong_nc1%26cToken%3D__SERVER_LAUNCH_TICKET__&bc_fl_src=yidong_nc1&source=dp&cToken=__SERVER_LAUNCH_TICKET__",
+            "package": "com.taobao.taobao",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?star_id=4777&slk_force_set_request=true&bc_fl_src=yidong_nc1&cToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "tbopen://m.taobao.com/tbopen/index.html?action=ali.open.nav&module=h5&bootImage=0&h5Url=https%3A%2F%2Fpages-fast.m.taobao.com%2Fwow%2Fz%2Fhdwk%2Ftmfarm%2Fbabanongchang%3Fx-ssr%3Dtrue%26disableNav%3DYES%26disableProgress%3DYES%26checkJumpWishTree%3Dtrue%26hd_from%3Dyidongwt%26bc_fl_src%3Dyidong_nc1%26cToken%3D__SERVER_LAUNCH_TICKET__&bc_fl_src=yidong_nc1&source=dp&cToken=__SERVER_LAUNCH_TICKET__",
+            "package": "com.taobao.taobao",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "baidumap": {
+      "ios": {
+        "web_urls": [
+          "https://map.baidu.com/zt/magicCube/d947bf06/magic/share/index.html?down=iphone&task_from=zgyd&user_token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "baidumap://map/cost_share?popRoot=no&url=https%3A%2F%2Fmap.baidu.com%2Fgoldmall%2Findex.html%3Ftask_from%3Dzgyd%26from%3DChinaMobiletask%26user_token%3D__SERVER_LAUNCH_TICKET__&hideshare=1&src=h5.huanliang_ChinaMobile.ChinaMobiletask.callnaopen",
+            "package": "com.baidu.BaiduMap",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://map.baidu.com/zt/magicCube/d947bf06/magic/share/index.html?down=iphone&task_from=zgyd&user_token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "baidumap://map/cost_share?popRoot=no&url=https%3A%2F%2Fmap.baidu.com%2Fgoldmall%2Findex.html%3Ftask_from%3Dzgyd%26from%3DChinaMobiletask%26user_token%3D__SERVER_LAUNCH_TICKET__&hideshare=1&src=h5.huanliang_ChinaMobile.ChinaMobiletask.callnaopen",
+            "package": "com.baidu.BaiduMap",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "qimao": {
+      "ios": {
+        "web_urls": [
+          "https://spread.wtzw.com/front/spread/3638300_7021f6d16f5a41ac.html"
+        ],
+        "native": [
+          {
+            "scheme": "freereader://load?param=freereader%3A%2F%2Fbookstore%3Fparam%3D%7B%22tab%22%3A%2211%22%7D&skipad=1&channel=baidutask_zgyd&token=__SERVER_LAUNCH_TICKET__&exchange=1",
+            "package": "com.kmxs.reader",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://spread.wtzw.com/front/spread/3638300_7021f6d16f5a41ac.html"
+        ],
+        "native": [
+          {
+            "scheme": "freereader://xiaoshuo.km.com/load?exchange=1&channel=baidutask_zgyd&token=__SERVER_LAUNCH_TICKET__&param=freereader%3A%2F%2Fbookstore%3Fparam%3D%7B%22tab%22%3A%2211%22%7D",
+            "package": "com.kmxs.reader",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "dzdp": {
+      "ios": {
+        "web_urls": [
+          "https://m.dianping.com/faaslocal/h5applink/page/launch?utm_source=china_mobile_exchange_dzdp&task=5&taskId=exchange_dzdp&titleBar=1&closeOpen=1&customLaunchApp=1&actcode=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "dianping://picassobox?picassoid=picasso-oreo-router/main-bundle.js&notitlebar=true&utm_source=china_mobile_exchange_dzdp&taskid=exchange_dzdp&lch=china_mobile_exchange_dzdp&actcode=__SERVER_LAUNCH_TICKET__",
+            "package": "com.dianping.v1",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://m.dianping.com/faaslocal/h5applink/page/launch?utm_source=china_mobile_exchange_dzdp&task=5&taskId=exchange_dzdp&titleBar=1&closeOpen=1&customLaunchApp=1&actcode=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "dianping://picassobox?picassoid=picasso-oreo-router/main-bundle.js&notitlebar=true&utm_source=china_mobile_exchange_dzdp&taskid=exchange_dzdp&lch=china_mobile_exchange_dzdp&actcode=__SERVER_LAUNCH_TICKET__",
+            "package": "com.dianping.v1",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "taote": {
+      "ios": {
+        "web_urls": [
+          "https://huodong.taobao.com/wow/z/sale/static/mobile10086?channelCode=ef_yidong&activityCode=exchange&advertisingSpotCode=mobile"
+        ],
+        "native": [
+          {
+            "scheme": "taobaolite://m.ltao.com/open/index.html?action=ali.open.nav&module=h5&bootImage=0&packageName=com.taobao.litetao&bc_fl_src=ef_yidong_exchange_mobile10086&h5Url=https%3A%2F%2Fpages.tmall.com%2Fwow%2Fz%2Fsale%2FnsrSolution%2Fchicken-farm-newHome%3FdisableNav%3DYES%26needLogin%3Dtrue%26bizCode%3Def_default%26subBizCode%3Ddefault%26channelCode%3Def_yidong%26activityCode%3Dexchange%26spotCode%3Dmobile10086%26taskId%3D67&backURL=cn.10086.app%3A%2F%2Furl%3Dhttps%3A%2F%2Fwx.10086.cn%2Fqwhdhub%2Fqwhdmark%2F1021122301&userToken=__SERVER_LAUNCH_TICKET__",
+            "package": "com.taobao.litetao",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://huodong.taobao.com/wow/z/sale/static/mobile10086?channelCode=ef_yidong&activityCode=exchange&advertisingSpotCode=mobile"
+        ],
+        "native": [
+          {
+            "scheme": "taobaolite://m.ltao.com/open/index.html?action=ali.open.nav&module=h5&bootImage=0&packageName=com.taobao.litetao&bc_fl_src=ef_yidong_exchange_mobile10086&h5Url=https%3A%2F%2Fpages.tmall.com%2Fwow%2Fz%2Fsale%2FnsrSolution%2Fchicken-farm-newHome%3FdisableNav%3DYES%26needLogin%3Dtrue%26bizCode%3Def_default%26subBizCode%3Ddefault%26channelCode%3Def_yidong%26activityCode%3Dexchange%26spotCode%3Dmobile10086%26taskId%3D67&backURL=com.greenpoint%3A%2F%2Fandroid.mc10086.activity%3Furl%3Dhttps%3A%2F%2Fwx.10086.cn%2Fqwhdhub%2Fqwhdmark%2F1021122301&userToken=__SERVER_LAUNCH_TICKET__",
+            "package": "com.taobao.litetao",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "baiduboxapp": {
+      "ios": {
+        "web_urls": [
+          "https://activity.baidu.com/mbox/4a87aa9062/matrixInvoke"
+        ],
+        "native": [
+          {
+            "scheme": "baiduboxapp://v1/easybrowse/open?url=https%3A%2F%2Factivity.baidu.com%2Fincentive%2FincentiveHome%3Fproductid%3D9%26idfrom%3Dhuanliang_49%26taskInfo%3D%257B%2522id%2522%253A%2522983%2522%252C%2522type%2522%253A7%252C%2522rule%2522%253A%257B%2522repeat%2522%253A0%252C%2522stay%2522%253A0%257D%252C%2522sdkParams%2522%253A%257B%2522token%2522%253A%2522__SERVER_LAUNCH_TICKET__%2522%252C%2522outActID%2522%253A49%257D%252C%2522outside%2522%253A2%252C%2522guide%2522%253A%257B%2522uiType%2522%253A-1%257D%257D%26channel%3Dhuanliang&newbrowser=1&forbidautorotate=1&type=immerse&needlog=1&logargs=%7B%22source%22%3A%221047693l%22%2C%22channel%22%3A%221047693n%22%2C%22from%22%3A%22ceug%22%2C%22page%22%3A%22ceug%22%2C%22type%22%3A%22ceug%22%2C%22value%22%3A%22ceug%22%7D&backlocation=1&bannerswitch=1&params=%7B%22showtoolbar%22%3A%220%22%2C%22backgesture%22%3A%220%22%7D&append=1&zoomswitch=0&append_di=1&onlyone=1",
+            "package": "com.baidu.searchbox ",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://activity.baidu.com/mbox/4a87aa9062/matrixInvoke"
+        ],
+        "native": [
+          {
+            "scheme": "baiduboxapp://v1/easybrowse/open?url=https%3A%2F%2Factivity.baidu.com%2Fincentive%2FincentiveHome%3Fproductid%3D9%26idfrom%3Dhuanliang_49%26taskInfo%3D%257B%2522id%2522%253A%2522983%2522%252C%2522type%2522%253A7%252C%2522rule%2522%253A%257B%2522repeat%2522%253A0%252C%2522stay%2522%253A0%257D%252C%2522sdkParams%2522%253A%257B%2522token%2522%253A%2522__SERVER_LAUNCH_TICKET__%2522%252C%2522outActID%2522%253A49%257D%252C%2522outside%2522%253A2%252C%2522guide%2522%253A%257B%2522uiType%2522%253A-1%257D%257D%26channel%3Dhuanliang&newbrowser=1&forbidautorotate=1&type=immerse&needlog=1&logargs=%7B%22source%22%3A%221047693l%22%2C%22channel%22%3A%221047693n%22%2C%22from%22%3A%22ceug%22%2C%22page%22%3A%22ceug%22%2C%22type%22%3A%22ceug%22%2C%22value%22%3A%22ceug%22%7D&backlocation=1&bannerswitch=1&params=%7B%22showtoolbar%22%3A%220%22%2C%22backgesture%22%3A%220%22%7D&append=1&zoomswitch=0&append_di=1&onlyone=1",
+            "package": "com.baidu.searchbox ",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "baidulite": {
+      "ios": {
+        "web_urls": [
+          "https://activity.baidu.com/mbox/4a87a1916d/matrixInvokePage?scheme=baiduboxlite%3A%2F%2Fv1%2Feasybrowse%2Fopen%3Furl%3Dhttps%253A%252F%252Factivity.baidu.com%252Fincentive%252FincentiveHome%253Fproductid%253D2%2526idfrom%253Dhuanliang_53%2526taskInfo%253D%25257B%252522id%252522%25253A%2525221309%252522%25252C%252522type%252522%25253A7%25252C%252522rule%252522%25253A%25257B%252522repeat%252522%25253A0%25252C%252522stay%252522%25253A0%25257D%25252C%252522sdkParams%252522%25253A%25257B%252522token%252522%25253A%252522__SERVER_LAUNCH_TICKET__%252522%25252C%252522outActID%252522%25253A53%25257D%25252C%252522outside%252522%25253A2%25252C%252522guide%252522%25253A%25257B%252522uiType%252522%25253A-1%25257D%25257D%2526channel%253Dhuanliang%26newbrowser%3D1%26forbidautorotate%3D1%26type%3Dimmerse%26needlog%3D1%26logargs%3D%257B%2522source%2522%253A%25221049255n%2522%252C%2522channel%2522%253A%25221049255o%2522%252C%2522from%2522%253A%2522ceug%2522%252C%2522page%2522%253A%2522ceug%2522%252C%2522type%2522%253A%2522ceug%2522%252C%2522value%2522%253A%2522ceug%2522%257D%26backlocation%3D1%26bannerswitch%3D1%26params%3D%257B%2522showtoolbar%2522%253A%25220%2522%252C%2522backgesture%2522%253A%25220%2522%257D%26append%3D1%26zoomswitch%3D0%26append_di%3D1%26onlyone%3D1"
+        ],
+        "native": [
+          {
+            "scheme": "baiduboxlite://v1/easybrowse/open?url=https%3A%2F%2Factivity.baidu.com%2Fincentive%2FincentiveHome%3Fproductid%3D2%26idfrom%3Dhuanliang_53%26taskInfo%3D%257B%2522id%2522%253A%25221309%2522%252C%2522type%2522%253A7%252C%2522rule%2522%253A%257B%2522repeat%2522%253A0%252C%2522stay%2522%253A0%257D%252C%2522sdkParams%2522%253A%257B%2522token%2522%253A%2522__SERVER_LAUNCH_TICKET__%2522%252C%2522outActID%2522%253A53%257D%252C%2522outside%2522%253A2%252C%2522guide%2522%253A%257B%2522uiType%2522%253A-1%257D%257D%26channel%3Dhuanliang&newbrowser=1&forbidautorotate=1&type=immerse&needlog=1&logargs=%7B%22source%22%3A%221049255n%22%2C%22channel%22%3A%221049255o%22%2C%22from%22%3A%22ceug%22%2C%22page%22%3A%22ceug%22%2C%22type%22%3A%22ceug%22%2C%22value%22%3A%22ceug%22%7D&backlocation=1&bannerswitch=1&params=%7B%22showtoolbar%22%3A%220%22%2C%22backgesture%22%3A%220%22%7D&append=1&zoomswitch=0&append_di=1&onlyone=1",
+            "package": "com.baidu.searchbox",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://activity.baidu.com/mbox/4a87a1916d/matrixInvokePage?scheme=baiduboxlite%3A%2F%2Fv1%2Feasybrowse%2Fopen%3Furl%3Dhttps%253A%252F%252Factivity.baidu.com%252Fincentive%252FincentiveHome%253Fproductid%253D2%2526idfrom%253Dhuanliang_53%2526taskInfo%253D%25257B%252522id%252522%25253A%2525221309%252522%25252C%252522type%252522%25253A7%25252C%252522rule%252522%25253A%25257B%252522repeat%252522%25253A0%25252C%252522stay%252522%25253A0%25257D%25252C%252522sdkParams%252522%25253A%25257B%252522token%252522%25253A%252522__SERVER_LAUNCH_TICKET__%252522%25252C%252522outActID%252522%25253A53%25257D%25252C%252522outside%252522%25253A2%25252C%252522guide%252522%25253A%25257B%252522uiType%252522%25253A-1%25257D%25257D%2526channel%253Dhuanliang%26newbrowser%3D1%26forbidautorotate%3D1%26type%3Dimmerse%26needlog%3D1%26logargs%3D%257B%2522source%2522%253A%25221049255n%2522%252C%2522channel%2522%253A%25221049255o%2522%252C%2522from%2522%253A%2522ceug%2522%252C%2522page%2522%253A%2522ceug%2522%252C%2522type%2522%253A%2522ceug%2522%252C%2522value%2522%253A%2522ceug%2522%257D%26backlocation%3D1%26bannerswitch%3D1%26params%3D%257B%2522showtoolbar%2522%253A%25220%2522%252C%2522backgesture%2522%253A%25220%2522%257D%26append%3D1%26zoomswitch%3D0%26append_di%3D1%26onlyone%3D1"
+        ],
+        "native": [
+          {
+            "scheme": "baiduboxlite://v1/easybrowse/open?url=https%3A%2F%2Factivity.baidu.com%2Fincentive%2FincentiveHome%3Fproductid%3D2%26idfrom%3Dhuanliang_53%26taskInfo%3D%257B%2522id%2522%253A%25221309%2522%252C%2522type%2522%253A7%252C%2522rule%2522%253A%257B%2522repeat%2522%253A0%252C%2522stay%2522%253A0%257D%252C%2522sdkParams%2522%253A%257B%2522token%2522%253A%2522__SERVER_LAUNCH_TICKET__%2522%252C%2522outActID%2522%253A53%257D%252C%2522outside%2522%253A2%252C%2522guide%2522%253A%257B%2522uiType%2522%253A-1%257D%257D%26channel%3Dhuanliang&newbrowser=1&forbidautorotate=1&type=immerse&needlog=1&logargs=%7B%22source%22%3A%221049255n%22%2C%22channel%22%3A%221049255o%22%2C%22from%22%3A%22ceug%22%2C%22page%22%3A%22ceug%22%2C%22type%22%3A%22ceug%22%2C%22value%22%3A%22ceug%22%7D&backlocation=1&bannerswitch=1&params=%7B%22showtoolbar%22%3A%220%22%2C%22backgesture%22%3A%220%22%7D&append=1&zoomswitch=0&append_di=1&onlyone=1",
+            "package": "com.baidu.searchbox",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "ucbrowser": {
+      "ios": {
+        "web_urls": [
+          "https://broccoli.uc.cn/apps/UN4Ypx_ii/routes/TulAForAA?uc_param_str=dsdnfrpfbivesscpgimibtbmnijblauputogpintnwktprchmt&entry=zgydhllite&taskFrom=zgydhllite&taskToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "ucliteioslink://www.uc.cn/8c09be3332aa631fcbad0c5834ef68fd?src_pkg=2fhuanliang&src_ch=dequan.mdq.m@zgydhlliteios&action=open_url&url=https%3A%2F%2Fbroccoli.uc.cn%2Fapps%2FNKFx5XAhx%2Froutes%2Fwalfare%3FwebCompassApp%3Dtrue%26compass_params%3Dname%253Auclitewelfarenew%26uc_param_str%3Ddsdnfrpfbivesscpgimibtbmnijblauputogpintnwktprchmtbd%26uc_biz_str%3DS%253Acustom%257CC%253Afull_screen%257COPT%253AIMMERSIVE%25401%26%24kps_info%26entry%3Dzgydhllite%26taskFrom%3Dzgydhllite%26taskToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.ucmobile.lite",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://broccoli.uc.cn/apps/UN4Ypx_ii/routes/TulAForAA?uc_param_str=dsdnfrpfbivesscpgimibtbmnijblauputogpintnwktprchmt&entry=zgydhllite&taskFrom=zgydhllite&taskToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "uclink://www.uc.cn/19b64348381e629f44f43b8506f24e92?src_pkg=2fhuanliang&src_ch=dequan.mdq.m@zgydhllite&action=open_url&url=https%3A%2F%2Fbroccoli.uc.cn%2Fapps%2FNKFx5XAhx%2Froutes%2Fwalfare%3FwebCompassApp%3Dtrue%26compass_params%3Dname%253Auclitewelfarenew%26uc_param_str%3Ddsdnfrpfbivesscpgimibtbmnijblauputogpintnwktprchmtbd%26uc_biz_str%3DS%253Acustom%257CC%253Afull_screen%257COPT%253AIMMERSIVE%25401%26%24kps_info%26entry%3Dzgydhllite%26taskFrom%3Dzgydhllite%26taskToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.ucmobile.lite",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "ucbrowserMain": {
+      "ios": {
+        "web_urls": [
+          "https://broccoli.uc.cn/apps/UN4Ypx_ii/routes/F78rO75L7?uc_param_str=dsdnfrpfbivesscpgimibtbmnijblauputogpintnwktprchmt&entry=zgydhl&taskFrom=zgydhllite&taskToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "uclink://www.uc.cn/f11f7cb5d16fa0969d670c1eccc6053d?src_pkg=2fhuanliang&src_ch=dequan.mdq.m@zgydhlios&action=open_url&url=https%3A%2F%2Fbroccoli.uc.cn%2Fapps%2FNKFx5XAhx%2Froutes%2Fwalfare%3FwebCompassApp%3Dtrue%26compass_params%3Dname%253Auclitewelfarenew%26uc_param_str%3Ddsdnfrpfbivesscpgimibtbmnijblauputogpintnwktprchmtbd%26uc_biz_str%3DS%253Acustom%257CC%253Afull_screen%257COPT%253AIMMERSIVE%25401%26%24kps_info%26entry%3Dzgydhl%26taskFrom%3Dzgydhl%26taskToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.UCMobile",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://broccoli.uc.cn/apps/UN4Ypx_ii/routes/F78rO75L7?uc_param_str=dsdnfrpfbivesscpgimibtbmnijblauputogpintnwktprchmt&entry=zgydhl&taskFrom=zgydhllite&taskToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "uclink://www.uc.cn/cc77796ca7c25dff9607d31b29effc07?src_pkg=2fhuanliang&src_ch=dequan.mdq.m@zgydhl&action=open_url&url=https%3A%2F%2Fbroccoli.uc.cn%2Fapps%2FNKFx5XAhx%2Froutes%2Fwalfare%3FwebCompassApp%3Dtrue%26compass_params%3Dname%253Auclitewelfarenew%26uc_param_str%3Ddsdnfrpfbivesscpgimibtbmnijblauputogpintnwktprchmtbd%26uc_biz_str%3DS%253Acustom%257CC%253Afull_screen%257COPT%253AIMMERSIVE%25401%26%24kps_info%26entry%3Dzgydhl%26taskFrom%3Dzgydhl%26taskToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.UCMobile",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "yangmao": {
+      "ios": {
+        "web_urls": [
+          "https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?slk_force_set_request=true&star_id=7610&bc_fl_src=yidong_czzx&targetUrl=https%3A%2F%2Fpages-fast.m.taobao.com%2Fwow%2Fz%2Fapp%2Fwt%2Fhym%2Fhome%3Fx-ssr%3Dtrue%26disableNav%3DYES%26status_bar_transparent%3Dtrue%26subSource%3Dyidong%26token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": []
+      },
+      "android": {
+        "web_urls": [
+          "https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?slk_force_set_request=true&star_id=7610&bc_fl_src=yidong_czzx&targetUrl=https%3A%2F%2Fpages-fast.m.taobao.com%2Fwow%2Fz%2Fapp%2Fwt%2Fhym%2Fhome%3Fx-ssr%3Dtrue%26disableNav%3DYES%26status_bar_transparent%3Dtrue%26subSource%3Dyidong%26token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": []
+      }
+    },
+    "jrttjsb": {
+      "ios": {
+        "web_urls": [
+          "https://z.toutiao.com/dXdqC?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_1%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "snssdk35://daoliang.independent?default_tab=tab_redpackage_task&enter_from=daoliang_cmcc&gd_label=click_schema_lhft_transfer_lite_toutiao_china_mobile_ios_993848&needlaunchlog=1&target_schema=sslocal%3A%2F%2Fawemevideo%3Fdecoupling_category_name%3Dtt_video_immerse%26category_name%3Dtt_video_immerse%26is_enter_mixed_stream%3Dtrue%26load_more%3D1%26enable_decoupling_load_more%3D1%26all_event_params%3D%257B%2522pull_active_log_flush%2522%253A%25221%2522%252C%2522pull_active_landing_page%2522%253A%2522immerse_draw%2522%252C%2522pull_active_from%2522%253A%2522daoliang_cmcc%2522%252C%2522retain_strategy%2522%253A%2522libra%2522%257D%26enter_from%3Ddaoliang_cmcc%26prefetch_key%3Ddaoliang_cmcc%26immerse_enter_from%3Ddaoliang_cmcc&ug_attr_lxft=transfer_china_mobile_lite_toutiao_ios_299693&schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_new_sign_in_new2_1%22%7D",
+            "package": "com.ss.android.article.lite",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://z.toutiao.com/dXdqC?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_1%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "snssdk35://daoliang.independent?default_tab=tab_task&enter_from=daoliang_cmcc&gd_label=click_schema_lhft_transfer_lite_toutiao_china_mobile_android_999762&needlaunchlog=1&target_schema=sslocal%3A%2F%2Fawemevideo%3Fdecoupling_category_name%3Dtt_video_immerse%26category_name%3Dtt_video_immerse%26is_enter_mixed_stream%3Dtrue%26load_more%3D1%26enable_decoupling_load_more%3D1%26all_event_params%3D%257B%2522pull_active_log_flush%2522%253A%25221%2522%252C%2522pull_active_landing_page%2522%253A%2522immerse_draw%2522%252C%2522pull_active_from%2522%253A%2522daoliang_cmcc%2522%252C%2522retain_strategy%2522%253A%2522libra%2522%257D%26enter_from%3Ddaoliang_cmcc%26prefetch_key%3Ddaoliang_cmcc%26immerse_enter_from%3Ddaoliang_cmcc&ug_attr_lxft=transfer_china_mobile_lite_toutiao_android_872142&schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_new_sign_in_new2_1%22%7D",
+            "package": "com.ss.android.article.lite",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "jrtt": {
+      "ios": {
+        "web_urls": [
+          "https://article.zlink.toutiao.com/dukWo?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_6%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "snssdk141://daoliang.independent?enter_from=daoliang_cmcc&gd_label=click_schema_lhft_transfer_toutiao_china_mobile_ios_711242&needlaunchlog=1&target_schema=sslocal%3A%2F%2Fawemevideo%3Fdecoupling_category_name%3Dtt_video_immerse%26category_name%3Dtt_video_immerse%26is_enter_mixed_stream%3Dtrue%26load_more%3D1%26enable_decoupling_load_more%3D1%26all_event_params%3D%257B%2522pull_active_log_flush%2522%253A%25221%2522%252C%2522pull_active_landing_page%2522%253A%2522immerse_draw%2522%252C%2522pull_active_from%2522%253A%2522daoliang_cmcc%2522%252C%2522retain_strategy%2522%253A%2522libra%2522%257D%26enter_from%3Ddaoliang_cmcc%26prefetch_key%3Ddaoliang_cmcc%26immerse_enter_from%3Ddaoliang_cmcc&ug_attr_lxft=transfer_china_mobile_toutiao_ios_835509&schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_new__1%22%7D",
+            "package": "com.ss.android.article.news",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://article.zlink.toutiao.com/dukWo?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_6%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "snssdk143://daoliang.independent?default_tab=tab_gold_task&enter_from=daoliang_cmcc&gd_label=click_schema_lhft_transfer_toutiao_china_mobile_android_222031&needlaunchlog=1&target_schema=sslocal%3A%2F%2Fawemevideo%3Fdecoupling_category_name%3Dtt_video_immerse%26category_name%3Dtt_video_immerse%26is_enter_mixed_stream%3Dtrue%26load_more%3D1%26enable_decoupling_load_more%3D1%26all_event_params%3D%257B%2522pull_active_log_flush%2522%253A%25221%2522%252C%2522pull_active_landing_page%2522%253A%2522immerse_draw%2522%252C%2522pull_active_from%2522%253A%2522daoliang_cmcc%2522%252C%2522retain_strategy%2522%253A%2522libra%2522%257D%26enter_from%3Ddaoliang_cmcc%26prefetch_key%3Ddaoliang_cmcc%26immerse_enter_from%3Ddaoliang_cmcc&ug_attr_lxft=transfer_china_mobile_toutiao_android_559671&schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_new__1%22%7D",
+            "package": "com.ss.android.article.news",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "fanqienovel": {
+      "ios": {
+        "web_urls": [
+          "https://zlink.fqnovel.com/df23A?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22scene%22%3A%22cm_sign_in_2%22%2C%22request_id%22%3A%22no%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "dragon1967://main?gd_label=click_schema_lhft_transfer_chinamobile0128fqxs001_ios&needlaunchlog=1&tabName=bookmall&transfer_business=transfer&callback_param=__SERVER_LAUNCH_TICKET__&media_id=3&scene=cm_sign_in_2&request_id=no",
+            "package": "com.dragon.read",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://zlink.fqnovel.com/df23A?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22scene%22%3A%22cm_sign_in_2%22%2C%22request_id%22%3A%22no%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "dragon1967://main?gd_label=click_schema_lhft_transfer_chinamobile0128fqxs001_android&needlaunchlog=1&tabName=bookmall&transfer_business=transfer&callback_param=__SERVER_LAUNCH_TICKET__&media_id=3&scene=cm_sign_in_2&request_id=no",
+            "package": "com.dragon.read",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "hongguoduanju": {
+      "ios": {
+        "web_urls": [
+          "https://applink.changdunovel.com/dAEa8?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_4%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "dragon8662://main?gd_label=click_schema_lhft_transfer_chinamobile0128hg001_ios&needlaunchlog=1&tabName=bookmall&media_id=2&request_id=no&scene=cm_sign_in_4&callback_param=__SERVER_LAUNCH_TICKET__",
+            "package": "com.phoenix.read",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://applink.changdunovel.com/dAEa8?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_4%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "dragon8662://main?gd_label=click_schema_lhft_transfer_chinamobile0128hg002_android&needlaunchlog=1&tabName=bookmall&media_id=2&request_id=no&scene=cm_sign_in_4&callback_param=__SERVER_LAUNCH_TICKET__",
+            "package": "com.phoenix.read",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "fanqiechangting": {
+      "ios": {
+        "web_urls": [
+          "https://novelfm.zlink.toutiao.com/dgMrg?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22chinamobile_fq_fm_1%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "novelfm3040://main?gd_label=click_schema_lhft_transfer_fanqie_fm_china_mobile_ios_111701&need_landing_tab=1&needlaunchlog=1&tabName=goldcoin&transfer_app=china_mobile&transfer_business=transfer&ug_attr_lxft=transfer_fanqie_fm_china_mobile_ios_162998&callback_param=__SERVER_LAUNCH_TICKET__&media_id=2&request_id=no&scene=chinamobile_fq_fm_1",
+            "package": "com.xs.fm",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://novelfm.zlink.toutiao.com/dgMrg?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22chinamobile_fq_fm_1%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "novelfm3040://main?gd_label=click_schema_lhft_transfer_fanqie_fm_china_mobile_android_450370&need_landing_tab=1&needlaunchlog=1&tabName=goldcoin&transfer_app=china_mobile&transfer_business=transfer&ug_attr_lxft=transfer_fanqie_fm_china_mobile_android_274216&callback_param=__SERVER_LAUNCH_TICKET__&media_id=2&request_id=no&scene=chinamobile_fq_fm_1",
+            "package": "com.xs.fm",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "wukongbrowser": {
+      "ios": {
+        "web_urls": [
+          "https://sj.zlink.toutiao.com/dDQXU?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_5%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "snssdk6589://daoliang.independent?default_tab=tab_redpackage_task&enter_from=daoliang_cmcc&gd_label=click_schema_lhft_50372634a&needlaunchlog=1&target_schema=sslocal%3A%2F%2Fawemevideo%3Fdecoupling_category_name%3Dtt_video_immerse%26category_name%3Dtt_video_immerse%26is_enter_mixed_stream%3Dtrue%26load_more%3D1%26enable_decoupling_load_more%3D1%26all_event_params%3D%257B%2522pull_active_from%2522%253A%2522daoliang_cmcc%2522%257D%26enter_from%3Ddaoliang_cmcc&ug_attr_lxft=50372633a&schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_5%22%7D",
+            "package": "com.cat.readall",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://sj.zlink.toutiao.com/dDQXU?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_5%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "snssdk6589://daoliang.independent?default_tab=task&enter_from=daoliang_cmcc&gd_label=click_schema_lhft_50372636a&needlaunchlog=1&target_schema=sslocal%3A%2F%2Fawemevideo%3Fdecoupling_category_name%3Dtt_video_immerse%26category_name%3Dtt_video_immerse%26is_enter_mixed_stream%3Dtrue%26load_more%3D1%26enable_decoupling_load_more%3D1%26all_event_params%3D%257B%2522pull_active_from%2522%253A%2522daoliang_cmcc%2522%257D%26enter_from%3Ddaoliang_cmcc&ug_attr_lxft=50372635a&schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_5%22%7D",
+            "package": "com.cat.readall",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "pipixia": {
+      "ios": {
+        "web_urls": [
+          "https://z.pipix.com/djbCq?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_7%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "bds://daoliang.independent?enter_from=daoliang_cmcc&gd_label=click_schema_lhft_transfer_pipixia_china_mobile_ios_264488&needlaunchlog=1&target_schema=bds%3A%2F%2Fchannel%3Fchannel_id%3D4&ug_attr_lxft=transfer_china_mobile_pipixia_ios_408647&schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_7%22%7D",
+            "package": "com.sup.android.superb",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://z.pipix.com/djbCq?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_7%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "bds://daoliang.independent?enter_from=daoliang_cmcc&gd_label=click_schema_lhft_transfer_pipixia_china_mobile_android_718694&needlaunchlog=1&target_schema=bds%3A%2F%2Fmain%2Fhome%3Fchannel_id%3D4&ug_attr_lxft=transfer_china_mobile_pipixia_android_942049&schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22cm_sign_in_7%22%7D",
+            "package": "com.sup.android.superb",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "iqiyilite": {
+      "ios": {
+        "web_urls": [
+          "https://lite.m.iqiyi.com/main/ksc/signed?ks_token=__SERVER_LAUNCH_TICKET__&exchange_source=3"
+        ],
+        "native": [
+          {
+            "scheme": "iqiyilite://mobile/register_business/qyvideolite?pluginParams=%7B%22biz_params%22%3A%7B%22biz_statistics%22%3A%22pingback_s2%3DJSB_ZGYD_MONEY%26pingback_s3%3DJSB_ZGYD_MONEY%26pingback_s4%3DJSB_ZGYD_MONEY%22%2C%22biz_sub_id%22%3A1%2C%22biz_dynamic_params%22%3A%22tab_id%3D3%26ks_token%3D__SERVER_LAUNCH_TICKET__%26exchange_source%3D3%22%7D%2C%22biz_id%22%3A%222001%22%2C%22biz_plugin%22%3A%22com.qiyi.video.lite%22%7D&isFromUG=ZGYD&ftype=27&subtype=aqyjsb_27066930_27",
+            "package": "com.qiyi.video.lite",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://lite.m.iqiyi.com/main/ksc/signed?ks_token=__SERVER_LAUNCH_TICKET__&exchange_source=3"
+        ],
+        "native": [
+          {
+            "scheme": "iqiyilite://mobile/register_business/qyvideolite?pluginParams=%7B%22biz_params%22%3A%7B%22biz_statistics%22%3A%22pingback_s2%3DJSB_ZGYD_MONEY%26pingback_s3%3DJSB_ZGYD_MONEY%26pingback_s4%3DJSB_ZGYD_MONEY%22%2C%22biz_sub_id%22%3A1%2C%22biz_dynamic_params%22%3A%22tab_id%3D3%26ks_token%3D__SERVER_LAUNCH_TICKET__%26exchange_source%3D3%22%7D%2C%22biz_id%22%3A%222001%22%2C%22biz_plugin%22%3A%22com.qiyi.video.lite%22%7D&isFromUG=ZGYD&ftype=27&subtype=aqyjsb_27066930_27",
+            "package": "com.qiyi.video.lite",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "tab2": {
+      "ios": {
+        "web_urls": [
+          "https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?slk_force_set_request=true&star_id=7956&targetUrl=https%3A%2F%2Fh5.m.taobao.com%2Ftnode%2Findex.htm%3Ftabid%3Dvideo%26userToken%3D__SERVER_LAUNCH_TICKET__%26sceneSource%3Dyidong%26bizCode%3Dwangzhuan%26gameId%3D355%26sceneCode%3Dcif%26source%3Doutside%26tnode%3Dpage_guangguang%253FnavbarHide%253Dtrue%2526initDataKey%253Dguangguang%2526immersive%253Dtrue%2526pageTrack%253Dfalse%26extParams%3D%257B%2522sceneSource%2522%253A%2522yidong%2522%257D&bc_fl_src=yidong2tab"
+        ],
+        "native": []
+      },
+      "android": {
+        "web_urls": [
+          "https://market.m.taobao.com/app/starlink/wakeup-transit/pages/download?slk_force_set_request=true&star_id=7956&targetUrl=https%3A%2F%2Fh5.m.taobao.com%2Ftnode%2Findex.htm%3Ftabid%3Dvideo%26userToken%3D__SERVER_LAUNCH_TICKET__%26sceneSource%3Dyidong%26bizCode%3Dwangzhuan%26gameId%3D355%26sceneCode%3Dcif%26source%3Doutside%26tnode%3Dpage_guangguang%253FnavbarHide%253Dtrue%2526initDataKey%253Dguangguang%2526immersive%253Dtrue%2526pageTrack%253Dfalse%26extParams%3D%257B%2522sceneSource%2522%253A%2522yidong%2522%257D&bc_fl_src=yidong2tab"
+        ],
+        "native": []
+      }
+    },
+    "meituanvideo": {
+      "ios": {
+        "web_urls": [
+          "https://i.meituan.com/c/ZjdmMTA4ZTMt?is_ulink=1&token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "imeituan://www.meituan.com/msv/home?entrance=cross&_page_new=1&_speed_mode=1&no_virtual_btns=1&no_back=4000&channel_source=SJ_zwcross_zgyd_zyw_1&token=__SERVER_LAUNCH_TICKET__&cross_source=zgyd&lch=mhqNtk-fN5FWlS2xY20CCnONA",
+            "package": "com.sankuai.meituan",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://i.meituan.com/c/ZjdmMTA4ZTMt?is_ulink=1&token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "imeituan://www.meituan.com/msv/home?entrance=cross&_page_new=1&_speed_mode=1&no_virtual_btns=1&no_back=4000&channel_source=SJ_zwcross_zgyd_zyw_1&token=__SERVER_LAUNCH_TICKET__&cross_source=zgyd&lch=mhqNtk-fN5FWlS2xY20CCnONA",
+            "package": "com.sankuai.meituan",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "kugougainian": {
+      "ios": {
+        "web_urls": [
+          "https://activity.kugou.com/voo/v-fcfc1c19/index.html?task=cmcc&token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "kugouyouth://youth.start.weixin?{\"cmd\":375,\"jsonStr\":{\"task\":\"cmcc\",\"token\":\"__SERVER_LAUNCH_TICKET__\"}}",
+            "package": "com.kugou.android.lite",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://activity.kugou.com/voo/v-fcfc1c19/index.html?task=cmcc&token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "kugouyouth://start.weixin?{\"cmd\":375,\"jsonStr\":{\"task\":\"cmcc\",\"token\":\"__SERVER_LAUNCH_TICKET__\"}}",
+            "package": "com.kugou.android.lite",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "kugou": {
+      "ios": {
+        "web_urls": [
+          "https://activity.kugou.com/note/v-54ecb445/index.html?page_source=72&channel=yidong&cToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": []
+      },
+      "android": {
+        "web_urls": [
+          "https://activity.kugou.com/download/v-8ed693b3/index.html"
+        ],
+        "native": [
+          {
+            "scheme": "kugou://start.weixin?%7B%22cmd%22%3A303%2C%22jsonStr%22%3A%22%7B%5C%22url%5C%22%3A%5C%22https%3A%2F%2Fminiapp.kugou.com%2Fnode%2Fv2%3Fcpre%3D1%26type%3D3%26id%3D281%26page_source%3D72%26channel%3Dyidong%26cToken%3D__SERVER_LAUNCH_TICKET__%5C%22%2C%5C%22openType%5C%22%3A9%7D%22%7D",
+            "package": "com.kugou.android",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "jdhd": {
+      "ios": {
+        "web_urls": [
+          "https://pro.m.jd.com/mall/active/4Gck3RiwkxFEyA9ztVmQ2zwqjNRr/index.html?fireye_union=800004262&fireye_channel=71740614&babelChannel=ttt99&source=yidonghuanliang&qdfj=ydhlfj&assignmentToken=__SERVER_LAUNCH_TICKET__&appType=chinaMobile&encryptAssignmentId=__CURRENT_TASK_ID__&utm_source=cmcc&utm_campaign=-&utm_medium=yyzh&utm_term=zddd"
+        ],
+        "native": [
+          {
+            "scheme": "openapp.jdmobile://virtual?params=%7B%22category%22%3A%22jump%22%2C%22des%22%3A%22m%22%2C%22url%22%3A%22https%3A%2F%2Fpro.m.jd.com%2Fmall%2Factive%2F4Gck3RiwkxFEyA9ztVmQ2zwqjNRr%2Findex.html%3Ffireye_union%3D800004262%26fireye_channel%3D71740614%26babelChannel%3Dttt99%26source%3Dyidonghuanliang%26qdfj%3Dydhlfj%26assignmentToken%3D__SERVER_LAUNCH_TICKET__%26appType%3DchinaMobile%26encryptAssignmentId%3D__CURRENT_TASK_ID__%26utm_source%3Dcmcc%26utm_campaign%3D-%26utm_medium%3Dyyzh%26utm_term%3Dzddd%22%2C%22m_param%22%3A%7B%22jdv%22%3A%220%7Ccmcc%7C-%7Cyyzh%7Czddd%22%7D%7D",
+            "package": "com.jingdong.app.mall",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://pro.m.jd.com/mall/active/4Gck3RiwkxFEyA9ztVmQ2zwqjNRr/index.html?fireye_union=800004262&fireye_channel=71740614&babelChannel=ttt99&source=yidonghuanliang&qdfj=ydhlfj&assignmentToken=__SERVER_LAUNCH_TICKET__&appType=chinaMobile&encryptAssignmentId=__CURRENT_TASK_ID__&utm_source=cmcc&utm_campaign=-&utm_medium=yyzh&utm_term=zddd"
+        ],
+        "native": [
+          {
+            "scheme": "openapp.jdmobile://virtual?params=%7B%22category%22%3A%22jump%22%2C%22des%22%3A%22m%22%2C%22url%22%3A%22https%3A%2F%2Fpro.m.jd.com%2Fmall%2Factive%2F4Gck3RiwkxFEyA9ztVmQ2zwqjNRr%2Findex.html%3Ffireye_union%3D800004262%26fireye_channel%3D71740614%26babelChannel%3Dttt99%26source%3Dyidonghuanliang%26qdfj%3Dydhlfj%26assignmentToken%3D__SERVER_LAUNCH_TICKET__%26appType%3DchinaMobile%26encryptAssignmentId%3D__CURRENT_TASK_ID__%26utm_source%3Dcmcc%26utm_campaign%3D-%26utm_medium%3Dyyzh%26utm_term%3Dzddd%22%2C%22m_param%22%3A%7B%22jdv%22%3A%220%7Ccmcc%7C-%7Cyyzh%7Czddd%22%7D%7D",
+            "package": "com.jingdong.app.mall",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "ximalaya": {
+      "ios": {
+        "web_urls": [
+          "https://m.ximalaya.com/gatekeeper/growth-download-page-front/middle?cid=200173&channelid=zgydnewchange&token=__SERVER_LAUNCH_TICKET__&task=1&is_growth_exchange=true"
+        ],
+        "native": [
+          {
+            "scheme": "iting://open?msg_type=14&cid=200173&channelid=zgydnewchange&channelName=zgydnewchange&token=__SERVER_LAUNCH_TICKET__&task=1&is_growth_exchange=true&url=https%3A%2F%2Fm.ximalaya.com%2Fgatekeeper%2Fgrowth-download-page-front%2Fmiddle%3Fcid%3D200173%26channelid%3Dzgydnewchange%26token%3D__SERVER_LAUNCH_TICKET__%26task%3D1%26is_growth_exchange%3Dtrue",
+            "package": "com.ximalaya.ting.android",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://m.ximalaya.com/gatekeeper/growth-download-page-front/middle?cid=200173&channelid=zgydnewchange&token=__SERVER_LAUNCH_TICKET__&task=1&is_growth_exchange=true"
+        ],
+        "native": [
+          {
+            "scheme": "iting://open?msg_type=14&cid=200173&channelid=zgydnewchange&channelName=zgydnewchange&token=__SERVER_LAUNCH_TICKET__&task=1&is_growth_exchange=true&url=https%3A%2F%2Fm.ximalaya.com%2Fgatekeeper%2Fgrowth-download-page-front%2Fmiddle%3Fcid%3D200173%26channelid%3Dzgydnewchange%26token%3D__SERVER_LAUNCH_TICKET__%26task%3D1%26is_growth_exchange%3Dtrue",
+            "package": "com.ximalaya.ting.android",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "mgtv": {
+      "ios": {
+        "web_urls": [
+          "https://msite.api.mgtv.com/download.html?keepEncode=1&word=1&autoCall=1&cont=&taskToken=__SERVER_LAUNCH_TICKET__&third_channel=china_mobile&content=imgotv%3A%2F%2Fwebview%3Furl%3Dhttps%253A%252F%252Fapp.mgtv.com%252Fcredits%252Fv2.html%2523%252F&type=23&from=libefekyj"
+        ],
+        "native": [
+          {
+            "scheme": "imgotv://webview?url=https%3A%2F%2Fapp.mgtv.com%2Fcredits%2Fv2.html%23%2F&third_channel=china_mobile&taskToken=__SERVER_LAUNCH_TICKET__&from=libefekyj",
+            "package": "com.hunantv.imgo.activity",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://msite.api.mgtv.com/download.html?keepEncode=1&word=1&autoCall=1&cont=&taskToken=__SERVER_LAUNCH_TICKET__&third_channel=china_mobile&content=imgotv%3A%2F%2Fwebview%3Furl%3Dhttps%253A%252F%252Fapp.mgtv.com%252Fcredits%252Fv2.html%2523%252F&type=23&from=libefekyj"
+        ],
+        "native": [
+          {
+            "scheme": "imgotv://webview?url=https%3A%2F%2Fapp.mgtv.com%2Fcredits%2Fv2.html%23%2F&third_channel=china_mobile&taskToken=__SERVER_LAUNCH_TICKET__&from=libefekyj",
+            "package": "com.hunantv.imgo.activity",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "xianyu": {
+      "ios": {
+        "web_urls": [
+          "https://h5.m.goofish.com/wow/moyu/moyu-project/coin/pages/coinCallApp?channel=zgyd&token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "fleamarket://2.taobao.com/onepiece?source=auto&action=ali.open.nav&module=h5&bootImage=0&h5Url=fleamarket%3A%2F%2Fhome%3Fforward_url%3Dfleamarket%253A%252F%252Ffish_coin_game%253Fflutter%253Dtrue%2526channel%253Dzgyd_callcoin%2526xy_refer%253D%25257B%252522campaignId%252522%25253A1382%25257D%26xy_flow_in%3Dxianyu_growth_other.a2170_24811812-zgydcoin-10000-1.userToken%25253A__SERVER_LAUNCH_TICKET__%25253Bchannel%25253Azgyd%25253BcallSource%25253Adefault_activity&spm=xianyu.growth.other.a2170_24811812-zgydcoin-10000-1&bc_fl_src=xianyu_growth_other.a2170_24811812-zgydcoin-10000-1.userToken%253A__SERVER_LAUNCH_TICKET__%253Bchannel%253Azgyd%253BcallSource%253Adefault_activity&adv=no&isFishAutoLogin=false",
+            "package": "com.taobao.idlefish",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://h5.m.goofish.com/wow/moyu/moyu-project/coin/pages/coinCallApp?channel=zgyd&token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "fleamarket://2.taobao.com/onepiece?source=auto&action=ali.open.nav&module=h5&bootImage=0&h5Url=fleamarket%3A%2F%2Fhome%3Fforward_url%3Dfleamarket%253A%252F%252Ffish_coin_game%253Fflutter%253Dtrue%2526channel%253Dzgyd_callcoin%2526xy_refer%253D%25257B%252522campaignId%252522%25253A1382%25257D%26xy_flow_in%3Dxianyu_growth_other.a2170_24811812-zgydcoin-10000-1.userToken%25253A__SERVER_LAUNCH_TICKET__%25253Bchannel%25253Azgyd%25253BcallSource%25253Adefault_activity&spm=xianyu.growth.other.a2170_24811812-zgydcoin-10000-1&bc_fl_src=xianyu_growth_other.a2170_24811812-zgydcoin-10000-1.userToken%253A__SERVER_LAUNCH_TICKET__%253Bchannel%253Azgyd%253BcallSource%253Adefault_activity&adv=no&isFishAutoLogin=false",
+            "package": "com.taobao.idlefish",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "qqbrowser": {
+      "ios": {
+        "web_urls": [
+          "https://quickstart.imtt.qq.com/qb/din/qb/QBforNEWuser-chinamobileTaskCenter/index.html"
+        ],
+        "native": [
+          {
+            "scheme": "mttbrowser://url=qb://ext/rn?module=ActivityCenter&component=ActivityCenter&coverToolbar=true&orientation=1&isDev=0&initialTab=101&ch=chinamobile&homePageParams=&achievementCenterParams=&makeMoneyCenterParams=oapp%3Dchinamobile%26otoken%3D__SERVER_LAUNCH_TICKET__%26ch%3Dchinamobile,ChannelID=1100125431,PosID=93077",
+            "package": "com.tencent.mtt",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://quickstart.imtt.qq.com/qb/din/qb/QBforNEWuser-chinamobileTaskCenter/index.html"
+        ],
+        "native": [
+          {
+            "scheme": "mttbrowser://url=qb://ext/rn?module=ActivityCenter&component=ActivityCenter&coverToolbar=true&orientation=1&isDev=0&initialTab=101&ch=chinamobile&homePageParams=&achievementCenterParams=&makeMoneyCenterParams=oapp%3Dchinamobile%26otoken%3D__SERVER_LAUNCH_TICKET__%26ch%3Dchinamobile,ChannelID=1100125431,PosID=93077",
+            "package": "com.tencent.mtt",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "namiai": {
+      "ios": {
+        "web_urls": [
+          "https://www.n.cn/app?src=mobile&c_token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "ainamiso://router/inapp_web/no_analyze?url=https%3A%2F%2Fn.cn%2Faiso%2Fapp-htmls%2Fentry%2Fmobile-middle%2Findex.html%3Ffullscreen%3D1%26needLogin%3D1%26hideBottomBar%3D1%26c_token%3D__SERVER_LAUNCH_TICKET__&launch_from=chinamobile&needLogin=1",
+            "package": "com.kugou.android.lite",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://www.n.cn/app?src=mobile&c_token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "namiso://com.qihoo.namiso/app?target=ainamiso%3A%2F%2Frouter%2Finapp_web%2Fno_analyze%3Furl%3Dhttps%253A%252F%252Fn.cn%252Faiso%252Fapp-htmls%252Fentry%252Fmobile-middle%252Findex.html%253Fc_token%253D__SERVER_LAUNCH_TICKET__%26fullscreen%3D1%26needLogin%3D1%26hideBottomBar%3D1%26launch_from%3Dchinamobile",
+            "package": "com.kugou.android.lite",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "kuakebrowser": {
+      "ios": {
+        "web_urls": [
+          "https://act.quark.cn/apps/quark_welfare_center_others/routes/t7UD09D2n?uc_biz_str=OPT%3ABACK_BTN_STYLE%400%7COPT%3AIMMERSIVE%401&entry=yidong&src_ch=kkdl_lucky_zgyidong_250508_1&task_from=zgydqk&fromAppName=kuake&ext_biz=sceneId%3D%26deliveryId%3D%26fromToken%3D__SERVER_LAUNCH_TICKET__%26implId%3D"
+        ],
+        "native": [
+          {
+            "scheme": "qklink://www.uc.cn/b20b84fd735a8dd3f7541129bacc4e9a?src_pkg=&src_ch=kkdl_lucky_zgyidong_250508_1&action=open_url&url=https%3A%2F%2Fb.quark.cn%2Fapps%2Fquark_welfare_center%2Froutes%2Fhome%3Fuc_param_str%3Ddsdnfrpfbivesscpgimibtbmnijblauputogpintnwktprchmtkp%26uc_biz_str%3DOPT%253ABACK_BTN_STYLE%25400%257COPT%253ATOOLBAR_STYLE%25400%257COPT%253AW_PAGE_REFRESH%25400%257COPT%253ASAREA%25400%257COPT%253AIMMERSIVE%25401%257COPT%253ANIGHT_MODE_MASK%25400%257COPT%253AW_ENTER_ANI%25401%257COPT%253Aqk_long_clk%25400%257Cqk_enable_gesture%253Afalse%26webCompass%3Dtrue%26entry%3Dyidong%26task_from%3Dzgydqk%26fromAppName%3Dkuake%26ext_biz%3DsceneId%3D%26deliveryId%3D%26fromToken%3D__SERVER_LAUNCH_TICKET__%26implId%3D",
+            "package": "com.quark.browser",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://act.quark.cn/apps/quark_welfare_center_others/routes/t7UD09D2n?uc_biz_str=OPT%3ABACK_BTN_STYLE%400%7COPT%3AIMMERSIVE%401&entry=yidong&src_ch=kkdl_lucky_zgyidong_250508_1&task_from=zgydqk&fromAppName=kuake&ext_biz=sceneId%3D%26deliveryId%3D%26fromToken%3D__SERVER_LAUNCH_TICKET__%26implId%3D"
+        ],
+        "native": [
+          {
+            "scheme": "qklink://www.uc.cn/b20b84fd735a8dd3f7541129bacc4e9a?src_pkg=&src_ch=kkdl_lucky_zgyidong_250508_1&action=open_url&url=https%3A%2F%2Fb.quark.cn%2Fapps%2Fquark_welfare_center%2Froutes%2Fhome%3Fuc_param_str%3Ddsdnfrpfbivesscpgimibtbmnijblauputogpintnwktprchmtkp%26uc_biz_str%3DOPT%253ABACK_BTN_STYLE%25400%257COPT%253ATOOLBAR_STYLE%25400%257COPT%253AW_PAGE_REFRESH%25400%257COPT%253ASAREA%25400%257COPT%253AIMMERSIVE%25401%257COPT%253ANIGHT_MODE_MASK%25400%257COPT%253AW_ENTER_ANI%25401%257COPT%253Aqk_long_clk%25400%257Cqk_enable_gesture%253Afalse%26webCompass%3Dtrue%26entry%3Dyidong%26task_from%3Dzgydqk%26fromAppName%3Dkuake%26ext_biz%3DsceneId%3D%26deliveryId%3D%26fromToken%3D__SERVER_LAUNCH_TICKET__%26implId%3D",
+            "package": "com.quark.browser",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "qutoutiao": {
+      "ios": {
+        "web_urls": [
+          "https://h5ssl.1sapp.com/activity_dest/qtt_download/index.html?source=cmcc&task=cmcc&cToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "qtt://web?from=cmcc&is_direct=0&url=https%3A%2F%2Fh5ssl.1sapp.com%2Factivity_dest%2Fqtt_download%2Fmiddle-page.html%3Fsource%3Dcmcc%26task%3Dcmcc%26cToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.jifen.qukan",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://h5ssl.1sapp.com/activity_dest/qtt_download/index.html?source=cmcc&task=cmcc&cToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "qtt://web?from=cmcc&is_direct=0&url=https%3A%2F%2Fh5ssl.1sapp.com%2Factivity_dest%2Fqtt_download%2Fmiddle-page.html%3Fsource%3Dcmcc%26task%3Dcmcc%26cToken%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.jifen.qukan",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "hemajuchang": {
+      "ios": {
+        "web_urls": [
+          "https://l.ikyuedu.cn/H4i6RNyS01/733476_VHHL1000004"
+        ],
+        "native": [
+          {
+            "scheme": "hmjc://app.client?action=main&launchFrom=10086app&param=%7B%22selectedTab%22%3A%22welfare%22%2C%22selectChildChannel%22%3A%22welfare%22%7D&channelCode=VHHL1000004&token=__SERVER_LAUNCH_TICKET__&task=hlTask",
+            "package": "com.dz.hmjc",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://l.ikyuedu.cn/H4i6RNyS01/733476_VHHL1000004"
+        ],
+        "native": [
+          {
+            "scheme": "hmjc://app.client?action=main&launchFrom=10086app&param=%7B%22selectedTab%22%3A%22welfare%22%2C%22selectChildChannel%22%3A%22welfare%22%7D&channelCode=VHHL1000004&token=__SERVER_LAUNCH_TICKET__&task=hlTask",
+            "package": "com.dz.hmjc",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "keep": {
+      "ios": {
+        "web_urls": [
+          "https://m.gotokeep.com/carnival-page/open-app?t=yidong_huanliang&s=keep%3A%2F%2Fwebview%2Fhttps%253A%252F%252Fm.gotokeep.com%252Fcarnival-page%252Fcarnival%252Fcurrency%253Ffullscreen%253Dtrue%2526refer%253Ddatacenter%2526channel%253Dyidong%2526token%253D__SERVER_LAUNCH_TICKET__%3Futm_source%3Dyidong%26utm_medium%3Dhuanliang"
+        ],
+        "native": [
+          {
+            "scheme": "keep://webview/https%3A%2F%2Fm.gotokeep.com%2Fcarnival-page%2Fcarnival%2Fcurrency%3Ffullscreen%3Dtrue%26refer%3Ddatacenter%26channel%3Dyidong%26token%3D__SERVER_LAUNCH_TICKET__?utm_source=yidong&utm_medium=huanliang",
+            "package": "com.gotokeep.keep",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://m.gotokeep.com/carnival-page/open-app?t=yidong_huanliang&s=keep%3A%2F%2Fwebview%2Fhttps%253A%252F%252Fm.gotokeep.com%252Fcarnival-page%252Fcarnival%252Fcurrency%253Ffullscreen%253Dtrue%2526refer%253Ddatacenter%2526channel%253Dyidong%2526token%253D__SERVER_LAUNCH_TICKET__%3Futm_source%3Dyidong%26utm_medium%3Dhuanliang"
+        ],
+        "native": [
+          {
+            "scheme": "keep://webview/https%3A%2F%2Fm.gotokeep.com%2Fcarnival-page%2Fcarnival%2Fcurrency%3Ffullscreen%3Dtrue%26refer%3Ddatacenter%26channel%3Dyidong%26token%3D__SERVER_LAUNCH_TICKET__?utm_source=yidong&utm_medium=huanliang",
+            "package": "com.gotokeep.keep",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "cainiao": {
+      "ios": {
+        "web_urls": [
+          "https://page.cainiao.com/cn-user-growth/cnug-templete/index.html#/?strategyId=114111"
+        ],
+        "native": [
+          {
+            "scheme": "cainiao://startapp/web?url=https%3A%2F%2Fpage.cainiao.com%2Fmcn%2Fcainiao-score%2Fweb%2Findex.html%3FdisableNav%3DYES%26__webview_options__%3DfullScreen%253DYES%2526fullscreen%253DYES%2526showStateBar%253DYES%23%2F%3Fsource%3DcnMobile%26token%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.cainiao.wireless",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://page.cainiao.com/cn-user-growth/cnug-templete/index.html#/?strategyId=114111"
+        ],
+        "native": [
+          {
+            "scheme": "cainiao://startapp/web?url=https%3A%2F%2Fpage.cainiao.com%2Fmcn%2Fcainiao-score%2Fweb%2Findex.html%3FdisableNav%3DYES%26__webview_options__%3DfullScreen%253DYES%2526fullscreen%253DYES%2526showStateBar%253DYES%23%2F%3Fsource%3DcnMobile%26token%3D__SERVER_LAUNCH_TICKET__",
+            "package": "com.cainiao.wireless",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "wesing": {
+      "ios": {
+        "web_urls": [
+          "https://static-g1.kg.qq.com/gtimg/music/common/upload/forest/v0e1VvKFUCXBMKN8/index.html"
+        ],
+        "native": [
+          {
+            "scheme": "qmkege://kege.com?action=webview&from=chinayd&url=https%3A%2F%2Fkg.qq.com%3Fhippy%3DvMission%26from%3Dchinayd&token=__SERVER_LAUNCH_TICKET__",
+            "package": "com.tencent.karaoke",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://static-g1.kg.qq.com/gtimg/music/common/upload/forest/v0e1VvKFUCXBMKN8/index.html"
+        ],
+        "native": [
+          {
+            "scheme": "qmkege://kege.com?action=webview&from=chinayd&url=https%3A%2F%2Fkg.qq.com%3Fhippy%3DvMission%26from%3Dchinayd&token=__SERVER_LAUNCH_TICKET__",
+            "package": "com.tencent.karaoke",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "qqmusic": {
+      "ios": {
+        "web_urls": [
+          "https://y.qq.com/m/download.html?autodown=1&api=ui.openUrl&url=https%3A%2F%2Fi2.y.qq.com%2Fn3%2Fcoin_center%2Fpages%2Fclient_v1%2Findex.html%3F_hidehd%3D1%26_hdct%3D2%26_miniplayer%3D1%26channelId%3D2005001813%26keep_cid%3D1%26openinqqmusic%3D1%26ADTAG%3Dhz_zgydhl_rta0_goldcenter01%26fromTraffic%3D1%26token%3D__SERVER_LAUNCH_TICKET__&ADTAG=hz_zgydhl_rta0_goldcenter01&channelId=2005001813"
+        ],
+        "native": [
+          {
+            "scheme": "qqmusic://qq.com/ui/openUrl?p=%7B%22url%22%3A%22https%3A%2F%2Fi2.y.qq.com%2Fn3%2Fcoin_center%2Fpages%2Fclient_v1%2Findex.html%3F_hidehd%3D1%26_hdct%3D2%26_miniplayer%3D1%26channelId%3D2005001813%26keep_cid%3D1%26openinqqmusic%3D1%26ADTAG%3Dhz_zgydhl_rta0_goldcenter01%26fromTraffic%3D1%26token%3D__SERVER_LAUNCH_TICKET__%22%7D&source=https%3A%2F%2Fy.qq.com%2F%3FADTAG%3Dhz_zgydhl_rta0_goldcenter01",
+            "package": "com.tencent.qqmusic",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://y.qq.com/m/download.html?autodown=1&api=ui.openUrl&url=https%3A%2F%2Fi2.y.qq.com%2Fn3%2Fcoin_center%2Fpages%2Fclient_v1%2Findex.html%3F_hidehd%3D1%26_hdct%3D2%26_miniplayer%3D1%26channelId%3D2005001813%26keep_cid%3D1%26openinqqmusic%3D1%26ADTAG%3Dhz_zgydhl_rta0_goldcenter01%26fromTraffic%3D1%26token%3D__SERVER_LAUNCH_TICKET__&ADTAG=hz_zgydhl_rta0_goldcenter01&channelId=2005001813"
+        ],
+        "native": [
+          {
+            "scheme": "qqmusic://qq.com/ui/openUrl?p=%7B%22url%22%3A%22https%3A%2F%2Fi2.y.qq.com%2Fn3%2Fcoin_center%2Fpages%2Fclient_v1%2Findex.html%3F_hidehd%3D1%26_hdct%3D2%26_miniplayer%3D1%26channelId%3D2005001813%26keep_cid%3D1%26openinqqmusic%3D1%26ADTAG%3Dhz_zgydhl_rta0_goldcenter01%26fromTraffic%3D1%26token%3D__SERVER_LAUNCH_TICKET__%22%7D&source=https%3A%2F%2Fy.qq.com%2F%3FADTAG%3Dhz_zgydhl_rta0_goldcenter01",
+            "package": "com.tencent.qqmusic",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "maoer": {
+      "ios": {
+        "web_urls": [
+          "https://www.missevan.com/blackboard/CjBGI2FhEdAX8pka.html?ad_source_from=chinamobile_task&third_task_token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "missevan://?ad_source_from=chinamobile_task&track_id=__SERVER_LAUNCH_TICKET__",
+            "package": "cn.missevan",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://www.missevan.com/blackboard/CjBGI2FhEdAX8pka.html?ad_source_from=chinamobile_task&third_task_token=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "missevan://?ad_source_from=chinamobile_task&track_id=__SERVER_LAUNCH_TICKET__",
+            "package": "cn.missevan",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "ireader": {
+      "ios": {
+        "web_urls": [
+          "https://ah2.zhangyue.com/outer-end/Download.html?cid=108044&from=cmcc"
+        ],
+        "native": [
+          {
+            "scheme": "ireader://com.chaozh.iReaderFree/walfare?where=cmcc&target=https://ah2.zhangyue.com/activity/welfareIreader.html?ca=Welfare.Index&unique_key=__SERVER_LAUNCH_TICKET__",
+            "package": "com.chaozh.iReaderFree",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://ah2.zhangyue.com/outer-end/Download.html?cid=108044&from=cmcc"
+        ],
+        "native": [
+          {
+            "scheme": "ireader://com.chaozh.iReaderFree/walfare?where=cmcc&target=https://ah2.zhangyue.com/activity/welfareIreader.html?ca=Welfare.Index&unique_key=__SERVER_LAUNCH_TICKET__",
+            "package": "com.chaozh.iReaderFree",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "hellobike": {
+      "ios": {
+        "web_urls": [
+          "https://auxo-hbdeeplink.51downapp.cn?webUrl=https%3A%2F%2Fm.hellobike.com%2FAppPlatformH5%2Flatest%2Findex.html%23%2Fbounty%3FplatformLogin%3D1%26adsource%3Dyidong&app=hellobikeApp&scenes=acquisition&source=yidongTask&accountid=40144&placetype=task&scene=ads&bizline=platform&usertype=pass&_pagetype_=h5&hlactivityid=07cc3393d5904b7a82431e71cfcc241e&app=hellobikeApp&appid=id1165227346&scheme=hellobike&host=hellobike.com&path=openWeb&linkid=usr1gg12vap535g0&cToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "hellobike://hellobike.com/openWeb?webUrl=https%3A%2F%2Fm.hellobike.com%2FAppPlatformH5%2Flatest%2Findex.html%23%2Fbounty%3FplatformLogin%3D1%26adsource%3Dyidong&app=hellobikeApp&scenes=acquisition&source=yidongTask&accountid=40144&placetype=task&scene=ads&bizline=platform&usertype=pass&app=hellobikeApp&_pagetype_=h5&cToken=__SERVER_LAUNCH_TICKET__",
+            "package": "com.jingyao.easybike",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://auxo-hbdeeplink.51downapp.cn?webUrl=https%3A%2F%2Fm.hellobike.com%2FAppPlatformH5%2Flatest%2Findex.html%23%2Fbounty%3FplatformLogin%3D1%26adsource%3Dyidong&app=hellobikeApp&scenes=acquisition&source=yidongTask&accountid=40144&placetype=task&scene=ads&bizline=platform&usertype=pass&_pagetype_=h5&hlactivityid=07cc3393d5904b7a82431e71cfcc241e&app=hellobikeApp&appid=id1165227346&scheme=hellobike&host=hellobike.com&path=openWeb&linkid=usr1gg12vap535g0&cToken=__SERVER_LAUNCH_TICKET__"
+        ],
+        "native": [
+          {
+            "scheme": "hellobike://hellobike.com/openWeb?webUrl=https%3A%2F%2Fm.hellobike.com%2FAppPlatformH5%2Flatest%2Findex.html%23%2Fbounty%3FplatformLogin%3D1%26adsource%3Dyidong&app=hellobikeApp&scenes=acquisition&source=yidongTask&accountid=40144&placetype=task&scene=ads&bizline=platform&usertype=pass&app=hellobikeApp&_pagetype_=h5&cToken=__SERVER_LAUNCH_TICKET__",
+            "package": "com.jingyao.easybike",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "xiguavideo": {
+      "ios": {
+        "web_urls": [
+          "https://z.ixigua.com/d3Mux?schemeParams=%7B%22transfer_token%22%3A%22__SERVER_LAUNCH_TICKET__%22%7D"
+        ],
+        "native": []
+      },
+      "android": {
+        "web_urls": [
+          "https://z.ixigua.com/d3Mux?schemeParams=%7B%22transfer_token%22%3A%22__SERVER_LAUNCH_TICKET__%22%7D"
+        ],
+        "native": []
+      }
+    },
+    "kuaiying": {
+      "ios": {
+        "web_urls": [
+          "https://h5.kwaiying.com/officialWebsite"
+        ],
+        "native": [
+          {
+            "scheme": "kwaiying://krn?bundleId=KwaiyingActivities&componentName=welfare-center&tabId=prize&minBundleVersion=627&jumpType=1&from=100310091670&cToken=__SERVER_LAUNCH_TICKET__",
+            "package": "com.kwai.videoeditor",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://h5.kwaiying.com/officialWebsite"
+        ],
+        "native": [
+          {
+            "scheme": "kwaiying://krn?bundleId=KwaiyingActivities&componentName=welfare-center&tabId=prize&minBundleVersion=627&jumpType=1&from=100310091670&cToken=__SERVER_LAUNCH_TICKET__",
+            "package": "com.kwai.videoeditor",
+            "type": "0"
+          }
+        ]
+      }
+    },
+    "fanqieapp": {
+      "ios": {
+        "web_urls": [
+          "https://novelfmlite.zlinkurl.cn/8wbwA?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22zgyy_fqctyy_1%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "novelfm8661://main?gd_label=click_schema_lhft_transfer_fanqie_fm_music_cm_ios_146674&needlaunchlog=1&tabName=bookmall&tab_type=25&transfer_app=china_mobile&transfer_business=transfer&ug_attr_lxft=transfer_fanqie_fm_music_cm_ios_693463&media_id=2&request_id=no&scene=zgyy_fqctyy_1&callback_param=__SERVER_LAUNCH_TICKET__",
+            "package": "com.xs.fm.lite",
+            "type": "0"
+          }
+        ]
+      },
+      "android": {
+        "web_urls": [
+          "https://novelfmlite.zlinkurl.cn/8wbwA?schemeParams=%7B%22callback_param%22%3A%22__SERVER_LAUNCH_TICKET__%22%2C%22media_id%22%3A%222%22%2C%22request_id%22%3A%22no%22%2C%22scene%22%3A%22zgyy_fqctyy_1%22%7D"
+        ],
+        "native": [
+          {
+            "scheme": "novelfm8661://main?gd_label=click_schema_lhft_transfer_fanqie_fm_music_cm_android_815241&needlaunchlog=1&tabName=bookmall&tab_type=25&transfer_app=china_mobile&transfer_business=transfer&ug_attr_lxft=transfer_fanqie_fm_music_cm_android_143911&media_id=2&request_id=no&scene=zgyy_fqctyy_1&callback_param=__SERVER_LAUNCH_TICKET__",
+            "package": "com.xs.fm.lite",
+            "type": "0"
+          }
+        ]
+      }
+    }
+  }
+}
