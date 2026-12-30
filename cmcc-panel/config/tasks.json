@@ -1,0 +1,1534 @@
+{
+  "version": "2026.12.30.1",
+  "tasks": [
+    {
+      "id": "qwhd_mark",
+      "name": "签到有礼（月度签到 + 任务）",
+      "group": "daily",
+      "tags": [
+        "签到抽奖"
+      ],
+      "desc": "每日签到 + 月度累计奖励；浏览/自动任务逐条做完。",
+      "requires": [],
+      "per_account": false,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/run_task.py",
+        "args": [
+          "qwhd_mark"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "wedrecharge",
+      "name": "周三充值日（7 日连续打卡 · 8 折券）",
+      "group": "daily",
+      "tags": [
+        "签到抽奖"
+      ],
+      "desc": "每日打卡累计 7 天；周三 08:00 秒杀由 seckill_wed 单独卡点。",
+      "requires": [],
+      "per_account": false,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/run_task.py",
+        "args": [
+          "wedrecharge"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "aimfamily",
+      "name": "移动爱家年末狂欢季（翻卡抽话费）",
+      "group": "lottery",
+      "tags": [
+        "签到抽奖"
+      ],
+      "desc": "做任务翻卡抽奖，年末活动至 12-30。",
+      "requires": [],
+      "per_account": false,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/run_task.py",
+        "args": [
+          "aimfamily"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "zhouzhou",
+      "name": "周周有权益（做任务抽天猫满减券）",
+      "group": "lottery",
+      "tags": [
+        "签到抽奖"
+      ],
+      "desc": "月首访 + 周来访 + 浏览任务攒次数，随后抽奖。",
+      "requires": [
+        "phone",
+        "h5_web_ok"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/run_task.py",
+        "args": [
+          "zhouzhou"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "rrllh",
+      "name": "日日领好礼（累计签到 + 砸金蛋）",
+      "group": "daily",
+      "tags": [
+        "签到抽奖"
+      ],
+      "desc": "累计签到满 3 天起每日砸蛋一次。",
+      "requires": [
+        "phone",
+        "h5_web_ok"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/run_task.py",
+        "args": [
+          "rrllh"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "huashi",
+      "name": "花式宠你季（周六游戏日）",
+      "group": "game",
+      "tags": [
+        "签到抽奖"
+      ],
+      "desc": "做任务攒游戏币 → 10 币抽奖；周六 10/12/14 点有秒杀场。",
+      "requires": [],
+      "per_account": false,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/run_task.py",
+        "args": [
+          "huashi"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "xyzz",
+      "name": "幸运转转赚（月度抽奖）",
+      "group": "lottery",
+      "tags": [
+        "签到抽奖"
+      ],
+      "desc": "每月 1 次直接抽 + 浏览我的权益页任务 1 次；活动至 2027-01-15。",
+      "requires": [
+        "phone",
+        "h5_web_ok"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/run_task.py",
+        "args": [
+          "xyzz"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "wljxmh",
+      "name": "网龄惊喜礼（每月盲盒抽奖）",
+      "group": "lottery",
+      "tags": [
+        "签到抽奖"
+      ],
+      "desc": "每月按网龄给抽奖次数，盲盒；12-31 截止。",
+      "requires": [
+        "phone",
+        "h5_web_ok"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/run_task.py",
+        "args": [
+          "wljxmh"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "seckill_wed",
+      "name": "周三充值日 · 08:00 秒杀",
+      "group": "seckill",
+      "tags": [
+        "秒杀"
+      ],
+      "desc": "周三 08:00 卡点：校时后整点前 0.3s 发起 seckill_claim，预算 10 秒内轮询。cron: 58 7 * * 3。",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 900,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/seckill_wed.py",
+        "args": [
+          "08:00"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "seckill_hs_1000",
+      "name": "花式宠你季 · 周六 10:00 秒杀",
+      "group": "seckill",
+      "tags": [
+        "秒杀"
+      ],
+      "desc": "周六 10:00 场：预检游戏币后整点前 0.25s 首发，每 4s 重试最多 6 轮。cron: 57 9 * * 6。",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 900,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/seckill_hs.py",
+        "args": [
+          "10:00"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "seckill_hs_1200",
+      "name": "花式宠你季 · 周六 12:00 秒杀",
+      "group": "seckill",
+      "tags": [
+        "秒杀"
+      ],
+      "desc": "周六 12:00 场，同逻辑。cron: 57 11 * * 6。",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 900,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/seckill_hs.py",
+        "args": [
+          "12:00"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "seckill_hs_1400",
+      "name": "花式宠你季 · 周六 14:00 秒杀",
+      "group": "seckill",
+      "tags": [
+        "秒杀"
+      ],
+      "desc": "周六 14:00 场，同逻辑。cron: 57 13 * * 6。",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 900,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/seckill_hs.py",
+        "args": [
+          "14:00"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "lucky_three",
+      "name": "幸运三日签·签到+抽奖",
+      "group": "lottery",
+      "tags": [
+        "签到",
+        "抽奖"
+      ],
+      "requires": [
+        "app_token"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/lucky_three.py",
+        "args": []
+      },
+      "internal": false,
+      "per_account": true,
+      "channel": "native"
+    },
+    {
+      "id": "full_run",
+      "name": "全量活动（一键全跑）",
+      "group": "ops",
+      "tags": [],
+      "desc": "签到 + 领奖 + AI 豆任务 + 拓展活动 + AI 豆苗 + 周三充值日。",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "timeout": 1800,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/cmcc_sign.py",
+        "args": [
+          "--tasks",
+          "--games",
+          "--seed",
+          "--wed",
+          "--gold"
+        ]
+      },
+      "internal": true,
+      "channel": "h5"
+    },
+    {
+      "id": "guandan",
+      "name": "全民掼蛋挑战赛",
+      "group": "game",
+      "tags": [
+        "游戏"
+      ],
+      "requires": [
+        "app_token"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/guandan.py",
+        "args": []
+      },
+      "internal": false,
+      "per_account": true,
+      "channel": "native"
+    },
+    {
+      "id": "lingxi_welfare",
+      "name": "灵犀福利官",
+      "group": "lingxi",
+      "tags": [
+        "福利"
+      ],
+      "requires": [
+        "app_token"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/lingxi_welfare.py",
+        "args": []
+      },
+      "internal": false,
+      "per_account": true,
+      "channel": "native"
+    },
+    {
+      "id": "newbie_gift",
+      "name": "新人礼",
+      "group": "lingxi",
+      "tags": [
+        "礼包"
+      ],
+      "requires": [
+        "app_token"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/newbie_gift.py",
+        "args": []
+      },
+      "internal": false,
+      "per_account": true,
+      "channel": "h5"
+    },
+    {
+      "id": "kouling_claim",
+      "name": "灵犀口令领取",
+      "group": "lingxi",
+      "tags": [
+        "口令"
+      ],
+      "requires": [
+        "phone",
+        "app_token",
+        "cmcc_profile"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/kouling_claim.py",
+        "args": []
+      },
+      "desc": "自动获取当日口令并领取对应奖励",
+      "internal": false,
+      "per_account": true,
+      "channel": "native"
+    },
+    {
+      "id": "lingxi_words",
+      "name": "灵犀口令·取词+领取",
+      "group": "lingxi",
+      "tags": [
+        "口令"
+      ],
+      "requires": [
+        "phone",
+        "app_token",
+        "cmcc_profile"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/lingxi_words.py",
+        "args": []
+      },
+      "internal": false,
+      "per_account": true,
+      "channel": "native"
+    },
+    {
+      "id": "week7_checkin",
+      "name": "7 日打卡分百万（每期自动）",
+      "group": "daily",
+      "tags": [
+        "打卡"
+      ],
+      "requires": [
+        "app_token"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/week7_checkin.py",
+        "args": []
+      },
+      "internal": false,
+      "per_account": true,
+      "channel": "h5"
+    },
+    {
+      "id": "lucky_wheel",
+      "name": "好礼大转盘",
+      "group": "lingxi",
+      "tags": [
+        "抽奖"
+      ],
+      "requires": [
+        "app_token"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/lucky_wheel.py",
+        "args": []
+      },
+      "internal": false,
+      "per_account": true,
+      "scope": {
+        "provinces": [
+          "591"
+        ],
+        "label": "福建移动"
+      },
+      "channel": "native"
+    },
+    {
+      "id": "ebean_shop",
+      "name": "E 豆小店",
+      "group": "mall",
+      "tags": [
+        "商城"
+      ],
+      "requires": [
+        "app_token"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/ebean_shop.py",
+        "args": []
+      },
+      "internal": false,
+      "per_account": true,
+      "channel": "native"
+    },
+    {
+      "id": "traffic_more",
+      "name": "流量越用越多",
+      "group": "region",
+      "tags": [
+        "流量"
+      ],
+      "requires": [
+        "app_token"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/traffic_more.py",
+        "args": []
+      },
+      "internal": false,
+      "scope": {
+        "provinces": [
+          "911"
+        ],
+        "label": "北京移动"
+      },
+      "per_account": true,
+      "channel": "h5"
+    },
+    {
+      "id": "aigou_seckill",
+      "name": "移动AI你·爱购日秒杀",
+      "group": "seckill",
+      "tags": [
+        "秒杀"
+      ],
+      "requires": [
+        "app_token"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/aigou_seckill.py",
+        "args": []
+      },
+      "internal": false,
+      "per_account": true,
+      "channel": "native"
+    },
+    {
+      "id": "aigou_free",
+      "name": "爱购请你喝·免费抢购",
+      "group": "seckill",
+      "tags": [
+        "抢购"
+      ],
+      "requires": [
+        "app_token"
+      ],
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/aigou_free.py",
+        "args": []
+      },
+      "internal": false,
+      "per_account": true,
+      "channel": "native"
+    },
+    {
+      "id": "selfcheck",
+      "name": "环境自检",
+      "group": "ops",
+      "tags": [],
+      "desc": "检查 Python、目录、凭证注入与到 10086 的连通性，并给出面板链路是否正常的结论。",
+      "executor": {
+        "type": "script",
+        "script": "scripts/example/selfcheck.py",
+        "args": []
+      },
+      "internal": true,
+      "channel": "h5"
+    },
+    {
+      "id": "http_probe",
+      "name": "通道自检·HTTP",
+      "group": "ops",
+      "tags": [],
+      "desc": "用真实 HTTP 请求验证接口通道与时延，响应体会完整写进日志。",
+      "timeout": 30,
+      "executor": {
+        "type": "http",
+        "method": "GET",
+        "url": "https://www.10086.cn/",
+        "headers": {
+          "User-Agent": "CMCCPanel/1.0 (+self-check)"
+        },
+        "tls": {
+          "legacy_renegotiation": true
+        }
+      },
+      "internal": true,
+      "channel": "h5"
+    },
+    {
+      "id": "morning_report",
+      "name": "早报 · 昨晚/今晨任务核对",
+      "group": "ops",
+      "tags": [],
+      "desc": "读 panel.db 核对今天 06:50 之后每张卡有没有按时跑、成没成，异常清单写进日志；退出码 1 = 有异常。",
+      "requires": [],
+      "per_account": false,
+      "timeout": 120,
+      "executor": {
+        "type": "script",
+        "script": "tools/check_morning.py",
+        "args": []
+      },
+      "internal": true,
+      "channel": "h5"
+    },
+    {
+      "id": "daily_sign",
+      "name": "每日签到总览",
+      "group": "ops",
+      "tags": [
+        "签到",
+        "AI豆",
+        "兑换",
+        "7日打卡",
+        "免费秒杀"
+      ],
+      "desc": "汇总执行签到、任务中心、兑换与打卡",
+      "requires": [
+        "session_token"
+      ],
+      "per_account": true,
+      "timeout": 1800,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/activity.py",
+        "args": [
+          "sign_page"
+        ]
+      },
+      "internal": true,
+      "channel": "h5"
+    },
+    {
+      "id": "seed",
+      "name": "AI豆苗养成记 · 签到做任务与领奖",
+      "group": "ai",
+      "tags": [
+        "豆苗",
+        "签到"
+      ],
+      "desc": "通过API完成豆苗签到、浏览任务及阳光值领取，并复查周期进度；外部App、邀请及充值任务排除。",
+      "requires": [
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/activity.py",
+        "args": [
+          "seed"
+        ]
+      },
+      "internal": false,
+      "channel": "native"
+    },
+    {
+      "id": "rate",
+      "name": "评价有礼",
+      "group": "bill",
+      "tags": [
+        "评价",
+        "话费券"
+      ],
+      "desc": "通过官方 API 查询评价币、库存及兑换资格，按可用资格兑换话费券并复查到账。",
+      "requires": [
+        "phone",
+        "app_token",
+        "cmcc_profile"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/activity.py",
+        "args": [
+          "rate"
+        ]
+      },
+      "internal": false,
+      "channel": "native"
+    },
+    {
+      "id": "wed",
+      "name": "话费周三 · 免费浏览与7天打卡",
+      "group": "daily",
+      "tags": [
+        "免费任务",
+        "打卡"
+      ],
+      "desc": "通过活动 API 执行第1天浏览和第2/4/6/7天打卡，领取已达标奖励；充值与邀请任务不执行、不计入总数。",
+      "requires": [
+        "phone",
+        "app_token",
+        "cmcc_profile"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/wed_sign.py",
+        "args": []
+      },
+      "internal": false,
+      "channel": "native"
+    },
+    {
+      "id": "team_sign",
+      "name": "组队打卡 · 瓜分话费券",
+      "group": "daily",
+      "tags": [
+        "组队",
+        "话费券",
+        "系统互助"
+      ],
+      "desc": "由本次参与的第一个启用账号邀请其余账号，其余账号自动接受邀请入团；通过官方 API 查询团队累计签到进度，达标后领取话费券并复查。每日签到由「签到有礼」任务执行。",
+      "requires": [
+        "session_token"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/team_sign.py",
+        "args": []
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "bj_checkin",
+      "name": "签到赢好礼（网页版）",
+      "group": "region",
+      "tags": [
+        "北京移动",
+        "网页签到",
+        "7天打卡",
+        "翻牌抽奖"
+      ],
+      "desc": "通过北京移动原生认证与活动 API 完成7天签到和免费翻牌抽奖，复查官方状态与奖励。",
+      "requires": [
+        "phone",
+        "app_token",
+        "cmcc_profile"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/bj_checkin.py",
+        "args": []
+      },
+      "internal": false,
+      "scope": {
+        "provinces": [
+          "911"
+        ],
+        "label": "北京移动"
+      },
+      "channel": "native"
+    },
+    {
+      "id": "monthly_traffic",
+      "name": "月月赢流量",
+      "group": "region",
+      "tags": [
+        "北京移动",
+        "流量",
+        "养树"
+      ],
+      "desc": "通过活动 API 完成浏览、浇水、收取签到果与成熟果、领取达标阶段奖，并复查服务端状态。",
+      "requires": [
+        "phone",
+        "app_token",
+        "cmcc_profile"
+      ],
+      "per_account": true,
+      "timeout": 900,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/monthly_traffic.py",
+        "args": []
+      },
+      "internal": false,
+      "scope": {
+        "provinces": [
+          "911"
+        ],
+        "label": "北京移动"
+      },
+      "channel": "native"
+    },
+    {
+      "id": "lucky_dice",
+      "name": "幸运摇色子",
+      "group": "region",
+      "tags": [
+        "北京移动",
+        "流量",
+        "摇骰子"
+      ],
+      "desc": "通过独立官方 API 鉴权、使用可用免费机会摇骰子，核验机会扣减及实际奖品记录。",
+      "requires": [
+        "phone",
+        "app_token",
+        "cmcc_profile"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/lucky_dice.py",
+        "args": []
+      },
+      "internal": false,
+      "scope": {
+        "provinces": [
+          "911"
+        ],
+        "label": "北京移动"
+      },
+      "channel": "native"
+    },
+    {
+      "id": "weekend_wheel",
+      "name": "周末转转乐",
+      "group": "region",
+      "tags": [
+        "北京移动",
+        "周末",
+        "流量券"
+      ],
+      "desc": "通过北京移动活动 API 在周六、日使用可用免费转盘机会，复查次数和实际中奖记录。",
+      "requires": [
+        "phone",
+        "app_token",
+        "cmcc_profile"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/weekend_wheel.py",
+        "args": []
+      },
+      "internal": false,
+      "scope": {
+        "provinces": [
+          "911"
+        ],
+        "label": "北京移动"
+      },
+      "channel": "native"
+    },
+    {
+      "id": "refresh_ticket",
+      "name": "换票续期",
+      "group": "ops",
+      "tags": [
+        "续票"
+      ],
+      "desc": "用账号设备档案走原生 autoLogin 换 app_token，再换 QWHD / HLWHD 活动会话；回写 accounts.app_token / session_token / extra.cmcc 与 data/cmcc/config.json 的 cookie。每 10 分钟跑一次做保活。",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 180,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/refresh_ticket.py",
+        "args": []
+      },
+      "internal": true,
+      "channel": "native"
+    },
+    {
+      "id": "ext_jian1098_cmcc_auto",
+      "name": "移动接口签到",
+      "group": "daily",
+      "tags": [],
+      "desc": "每日签到、月签与领奖，支持自动续期",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "jian1098",
+          "cmcc_auto.py"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "ext_sorry510_hnmcc_sign",
+      "name": "河南移动签到",
+      "group": "region",
+      "tags": [],
+      "desc": "河南移动每日签到，需河南活动 Cookie",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 180,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "sorry510",
+          "hnmcc_sign.py"
+        ]
+      },
+      "internal": false,
+      "needs": [
+        "hnmcc_cookie"
+      ],
+      "scope": {
+        "provinces": [
+          "371"
+        ],
+        "label": "河南移动"
+      },
+      "channel": "h5"
+    },
+    {
+      "id": "ext_sorry510_zzyd_sign",
+      "name": "郑州移动微信签到",
+      "group": "region",
+      "tags": [],
+      "desc": "郑州移动微信每日签到，需微信查询凭证",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 180,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "sorry510",
+          "zzyd_sign.py"
+        ]
+      },
+      "internal": false,
+      "needs": [
+        "yd66_query"
+      ],
+      "scope": {
+        "provinces": [
+          "371"
+        ],
+        "label": "郑州移动"
+      },
+      "channel": "h5"
+    },
+    {
+      "id": "ext_yuri_cmcc_doumi",
+      "name": "爱购豆苗养成记",
+      "group": "ai",
+      "tags": [],
+      "desc": "爱购豆苗签到、浏览、分享与阳光值领取",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "yuri",
+          "cmcc_doumi.py"
+        ]
+      },
+      "internal": false,
+      "channel": "native"
+    },
+    {
+      "id": "ext_yuri_cmcc_fj",
+      "name": "福建养成游戏",
+      "group": "region",
+      "tags": [],
+      "desc": "福建养成游戏每日签到与奖励，需福建活动授权",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "yuri",
+          "cmcc_fj.py"
+        ]
+      },
+      "internal": false,
+      "needs": [
+        "fj_bearer"
+      ],
+      "scope": {
+        "provinces": [
+          "591"
+        ],
+        "label": "福建移动"
+      },
+      "channel": "h5"
+    },
+    {
+      "id": "ext_yuri_cmcc_flipcard",
+      "name": "漳州翻卡抽奖",
+      "group": "region",
+      "tags": [],
+      "desc": "漳州专属翻卡抽奖，需福建活动授权",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "yuri",
+          "cmcc_flipcard.py",
+          "--all"
+        ]
+      },
+      "internal": false,
+      "needs": [
+        "fj_bearer"
+      ],
+      "scope": {
+        "provinces": [
+          "591"
+        ],
+        "label": "福建移动"
+      },
+      "channel": "h5"
+    },
+    {
+      "id": "ext_yuri_cmcc_groupmark",
+      "name": "移动群签互助",
+      "group": "daily",
+      "tags": [],
+      "desc": "每日群签互助打卡",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "yuri",
+          "cmcc_groupmark.py",
+          "--all"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "ext_yuri_cmcc_luck",
+      "name": "福建优惠抽奖",
+      "group": "region",
+      "tags": [],
+      "desc": "福建优惠专区转盘抽奖，需福建活动授权",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "yuri",
+          "cmcc_luck.py"
+        ]
+      },
+      "internal": false,
+      "needs": [
+        "fj_bearer"
+      ],
+      "scope": {
+        "provinces": [
+          "591"
+        ],
+        "label": "福建移动"
+      },
+      "channel": "h5"
+    },
+    {
+      "id": "ext_yuri_cmcc_redpacket",
+      "name": "小程序手气红包",
+      "group": "region",
+      "tags": [],
+      "desc": "微信小程序渠道每日拆红包",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "yuri",
+          "cmcc_redpacket.py"
+        ]
+      },
+      "internal": false,
+      "needs": [
+        "fj_bearer"
+      ],
+      "scope": {
+        "provinces": [
+          "591"
+        ],
+        "label": "福建移动"
+      },
+      "channel": "h5"
+    },
+    {
+      "id": "ext_yuri_cmcc_voucher",
+      "name": "福建领券中心",
+      "group": "mall",
+      "tags": [],
+      "desc": "免费话费券与活动券领取",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "yuri",
+          "cmcc_voucher.py"
+        ]
+      },
+      "internal": false,
+      "scope": {
+        "provinces": [
+          "591"
+        ],
+        "label": "福建移动"
+      },
+      "channel": "h5"
+    },
+    {
+      "id": "ext_yuri_cmcc_xiaoxiaole",
+      "name": "一起消消乐",
+      "group": "game",
+      "tags": [],
+      "desc": "通过小游戏任务换体力与奖励，需福建活动授权",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "yuri",
+          "cmcc_xiaoxiaole.py"
+        ]
+      },
+      "internal": false,
+      "needs": [
+        "fj_bearer"
+      ],
+      "scope": {
+        "provinces": [
+          "591"
+        ],
+        "label": "福建移动"
+      },
+      "channel": "h5"
+    },
+    {
+      "id": "ext_yuri_cmcc_xunbao",
+      "name": "环闽寻宝",
+      "group": "game",
+      "tags": [],
+      "desc": "投骰子走棋盘与开宝箱，需福建活动授权",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "yuri",
+          "cmcc_xunbao.py"
+        ]
+      },
+      "internal": false,
+      "needs": [
+        "fj_bearer"
+      ],
+      "scope": {
+        "provinces": [
+          "591"
+        ],
+        "label": "福建移动"
+      },
+      "channel": "h5"
+    },
+    {
+      "id": "ext_yun139_sign",
+      "name": "中国移动云盘签到",
+      "group": "cloud",
+      "tags": [],
+      "desc": "云盘每日签到与领豆，需云盘授权凭证",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "yun139",
+          "yun139_sign.py"
+        ]
+      },
+      "internal": false,
+      "needs": [
+        "yun139_auth"
+      ],
+      "channel": "h5"
+    },
+    {
+      "id": "ext_unified_sign",
+      "name": "每日签到与任务",
+      "group": "daily",
+      "tags": [],
+      "desc": "覆盖签到、日常任务与互动游戏的完整流程",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "hub",
+          "cmcc_sign.py",
+          "--tasks",
+          "--games"
+        ]
+      },
+      "internal": false,
+      "channel": "native"
+    },
+    {
+      "id": "ext_unified_rate",
+      "name": "评价有礼",
+      "group": "bill",
+      "tags": [],
+      "desc": "自动完成评价并领取对应档位奖励",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "wsng",
+          "cmcc_rate.py"
+        ]
+      },
+      "internal": false,
+      "channel": "native"
+    },
+    {
+      "id": "ext_unified_fee",
+      "name": "话费充值优惠",
+      "group": "bill",
+      "tags": [],
+      "desc": "话费充值与优惠活动，需充值页会话凭证",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "hub",
+          "cmcc_fee.py"
+        ]
+      },
+      "internal": false,
+      "needs": [
+        "fee_session_cookie"
+      ],
+      "channel": "h5"
+    },
+    {
+      "id": "ext_unified_seed",
+      "name": "AI豆苗养成记",
+      "group": "ai",
+      "tags": [],
+      "desc": "签到、养成任务与领奖全流程",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "hub",
+          "cmcc_seed.py"
+        ]
+      },
+      "internal": false,
+      "channel": "native"
+    },
+    {
+      "id": "ext_unified_gold",
+      "name": "金币签到",
+      "group": "daily",
+      "tags": [],
+      "desc": "每日金币签到与累计奖励领取",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "hub",
+          "cmcc_gold.py"
+        ]
+      },
+      "internal": false,
+      "channel": "native"
+    },
+    {
+      "id": "ext_unified_extra",
+      "name": "拓展活动合集",
+      "group": "more",
+      "tags": [],
+      "desc": "覆盖抽奖、领券、翻卡等拓展活动",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 600,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "jiuchu",
+          "cmcc_extra.py"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "ext_unified_seckill",
+      "name": "整点秒杀",
+      "group": "seckill",
+      "tags": [],
+      "desc": "整点自动对时抢购，由智能调度对齐时间",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 900,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "jiuchu",
+          "cmcc_seckill.py",
+          "--once"
+        ]
+      },
+      "internal": false,
+      "channel": "h5"
+    },
+    {
+      "id": "ext_unified_flow",
+      "name": "流量余量速查",
+      "group": "ops",
+      "tags": [],
+      "desc": "使用当前会话实时查询剩余流量",
+      "requires": [
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 180,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/flow_quick.py",
+        "args": []
+      },
+      "internal": true,
+      "channel": "h5"
+    },
+    {
+      "id": "ext_unified_liaoning",
+      "name": "辽宁专属活动",
+      "group": "region",
+      "tags": [],
+      "desc": "辽宁地区专属签到与福利活动",
+      "requires": [
+        "phone",
+        "app_token"
+      ],
+      "per_account": true,
+      "timeout": 300,
+      "executor": {
+        "type": "script",
+        "script": "scripts/cmcc/external_runner.py",
+        "args": [
+          "hub",
+          "liaoning/liaoning.py"
+        ]
+      },
+      "internal": false,
+      "scope": {
+        "provinces": [
+          "211"
+        ],
+        "label": "辽宁移动"
+      },
+      "channel": "h5"
+    }
+  ],
+  "groups": [
+    {
+      "id": "daily",
+      "name": "每日签到",
+      "desc": "签到、打卡与累计奖励"
+    },
+    {
+      "id": "lottery",
+      "name": "抽奖活动",
+      "desc": "幸运转盘、盲盒与口令红包"
+    },
+    {
+      "id": "lingxi",
+      "name": "灵犀专区",
+      "desc": "灵犀福利官、新人礼与灵犀口令"
+    },
+    {
+      "id": "ai",
+      "name": "AI豆苗",
+      "desc": "AI豆苗养成记与阳光值"
+    },
+    {
+      "id": "game",
+      "name": "游戏挑战",
+      "desc": "掼蛋、消消乐与寻宝"
+    },
+    {
+      "id": "bill",
+      "name": "话费流量",
+      "desc": "充值优惠、评价有礼与流量权益"
+    },
+    {
+      "id": "mall",
+      "name": "商城兑换",
+      "desc": "E豆小店与领券中心"
+    },
+    {
+      "id": "seckill",
+      "name": "秒杀抢购",
+      "desc": "整点秒杀与限量抢购"
+    },
+    {
+      "id": "region",
+      "name": "地区专属",
+      "desc": "北京、福建、河南、辽宁等本地活动"
+    },
+    {
+      "id": "cloud",
+      "name": "云盘权益",
+      "desc": "中国移动云盘签到与任务"
+    },
+    {
+      "id": "more",
+      "name": "综合活动",
+      "desc": "拓展活动与综合任务"
+    },
+    {
+      "id": "uploaded",
+      "name": "上传脚本",
+      "desc": "管理员上传的活动脚本"
+    }
+  ]
+}

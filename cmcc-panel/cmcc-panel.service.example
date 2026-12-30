@@ -1,0 +1,15 @@
+[Unit]
+Description=CMCC Activity Panel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__ROOT__
+ExecStart=__PY__ __ROOT__/server/app.py --host 0.0.0.0 --port __PORT__
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

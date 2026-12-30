@@ -1,0 +1,15 @@
+# 运行期数据（数据库、日志）
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# 本地脚本与凭证（自行放置，不入库）
+config/cmcc/
+scripts/cmcc/*.py
+scripts/caiyun/*.py
+
+# 系统
+.DS_Store
+Thumbs.db
