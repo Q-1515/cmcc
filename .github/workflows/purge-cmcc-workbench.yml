@@ -11,10 +11,57 @@ jobs:
   purge:
     runs-on: ubuntu-latest
     steps:
-      - name: Delete all cmcc-workbench container image versions
-        uses: actions/delete-package-versions@v5
-        with:
-          package-name: cmcc-workbench
-          package-type: container
-          min-versions-to-keep: 0
-          delete-only-untagged-versions: false
+      - name: List and delete all cmcc-workbench container image versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+
+          TOKEN = os.environ["GH_TOKEN"]
+          OWNER = "Q-1515"
+          PKG = "cmcc-workbench"
+          API = "https://api.github.com"
+
+          def call(url, method="GET"):
+              req = urllib.request.Request(url, method=method, headers={
+                  "Authorization": "Bearer " + TOKEN,
+                  "Accept": "application/vnd.github+json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+              })
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      body = resp.read().decode()
+                      return resp.status, (json.loads(body) if body.strip() else None)
+              except urllib.error.HTTPError as exc:
+                  return exc.code, exc.read().decode()[:300]
+
+          def list_versions():
+              out = []
+              page = 1
+              while True:
+                  st, data = call(f"{API}/users/{OWNER}/packages/container/{PKG}/versions?per_page=100&page={page}")
+                  if st != 200 or not isinstance(data, list):
+                      print("list failed:", st, data)
+                      return out
+                  out.extend(data)
+                  if len(data) < 100:
+                      return out
+                  page += 1
+
+          versions = list_versions()
+          print("total versions:", len(versions))
+          for v in versions:
+              tags = (v.get("metadata") or {}).get("container", {}).get("tags")
+              print("  version", v["id"], v["name"], "tags=", tags, "downloads=", v.get("download_count"))
+
+          for v in versions:
+              st, body = call(f"{API}/users/{OWNER}/packages/container/{PKG}/versions/{v['id']}", "DELETE")
+              print("delete", v["id"], st, "OK" if st in (200, 204) else body)
+
+          left = list_versions()
+          print("remaining versions:", len(left))
+          for v in left:
+              tags = (v.get("metadata") or {}).get("container", {}).get("tags")
+              print("  LEFT", v["id"], v["name"], "tags=", tags, "downloads=", v.get("download_count"))
+          PY
