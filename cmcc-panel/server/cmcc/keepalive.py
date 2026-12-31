@@ -294,7 +294,14 @@ def send_sms(account_id=None, phone=None, channel="isolated"):
                 cmcc["isolated_params"] = iso
             iso = dict(iso)
             iso["prov"], iso["city"] = province, city
-            sent = protocol.send_code(phone, iso, province=province, city=city)
+            try:
+                sent = protocol.send_code(phone, iso, province=province, city=city)
+            except protocol.ProtocolError as exc:
+                if exc.code not in ("223027", "220210"):
+                    raise
+                iso = protocol.isolated_device_params()
+                iso["prov"], iso["city"] = province, city
+                sent = protocol.send_code(phone, iso, province=province, city=city)
             if isinstance(sent, dict) and sent.get("params"):
                 iso = dict(sent["params"])
                 cmcc["isolated_params"] = iso
