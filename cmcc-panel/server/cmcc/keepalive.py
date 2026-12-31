@@ -382,6 +382,28 @@ def _read_cookie_coc():
     return ""
 
 
+def _save_cookie_coc(set_cookies):
+    """把换票响应里的 token-DevCoc 存为 cookie_coc，供抽奖类任务使用。"""
+    new_cookie = h5_web_auth.extract_cookie_kv(set_cookies or [], "token-DevCoc")
+    if not new_cookie:
+        return
+    cfg_path = DATA_DIR / "cmcc" / "config.json"
+    try:
+        cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
+        if not isinstance(cfg, dict):
+            cfg = {}
+        existing = _parse_cookie(cfg.get("cookie_coc") or "")
+        if existing.get("token-DevCoc") == new_cookie:
+            return
+        existing["token-DevCoc"] = new_cookie
+        cfg["cookie_coc"] = "; ".join(k + "=" + v for k, v in existing.items())
+        cfg_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = cfg_path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.replace(tmp, cfg_path)
+    except Exception:
+        logger.debug("保存 cookie_coc 失败", exc_info=True)
+
 def _write_biz_cfg(token, refresh_token="", expire=""):
     path = DATA_DIR / "cmcc" / "config.json"
     try:
@@ -434,6 +456,7 @@ def _ensure_h5_web(cmcc, app_token, cookie_coc="", steps=None):
             if payload.get("refreshToken"):
                 cmcc["h5_refresh_token"] = payload["refreshToken"]
             _write_biz_cfg(cmcc["h5_biz_token"], cmcc.get("h5_refresh_token") or "", cmcc.get("h5_biz_expire") or "")
+            _save_cookie_coc(payload.get("_cookies"))
             steps.append("已换发 H5 网页票 biz_token（未重登手机 App）")
             return cmcc["h5_biz_token"], True
     # 2) 无原生会话时才用官方 refreshToken 续期（官方限制最多 2 次）
