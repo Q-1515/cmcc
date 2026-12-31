@@ -142,7 +142,7 @@ const STATE = {
   workScope: 'account', feedScope: 'account',
   view: 'home', feedTab: 'runs', meTab: 'account',
   taskSearch: '', taskState: 'all', taskGroup: 'all', openGroups: new Set(),
-  smsOpen: undefined, addAccountOpen: false, smsChannel: 'native', activateMode: 'sms', syncFile: null,
+  smsOpen: undefined, addAccountOpen: false, smsChannel: 'isolated', activateMode: 'sms', syncFile: null,
   smsError: '', smsSentPhone: '', smsLastSend: 0,
   qaCountdown: 0, qaTimer: null, qaError: '', qaSentPhone: '',
   prizeSummary: null, nativePending: 0,
@@ -970,7 +970,8 @@ function meAccount() {
           <div class="sms-line">
             <span class="sms-phone">登录方式</span>
             <select id="sms-channel" class="input">
-              <option value="native" ${STATE.smsChannel === 'native' ? 'selected' : ''}>原生 App 登录（推荐 · 全部 60 项任务）</option>
+              <option value="isolated" ${STATE.smsChannel === 'isolated' ? 'selected' : ''}>独立设备登录（推荐 · 不顶号 · 全部 60 项任务）</option>
+              <option value="native" ${STATE.smsChannel === 'native' ? 'selected' : ''}>原生 App 登录（全部 60 项任务）</option>
               <option value="h5" ${STATE.smsChannel === 'h5' ? 'selected' : ''}>纯网页登录（不顶号 · 仅网页类活动）</option>
             </select>
           </div>
@@ -1774,7 +1775,7 @@ function bindEvents() {
     if (t.closest('[data-act="activate-native"]')) {
       const acc = currentAccount() || (STATE.accounts || [])[0];
       STATE.smsOpen = acc ? acc.id : '';
-      STATE.smsChannel = 'native';
+      STATE.smsChannel = 'isolated';
       go('me', { mt: 'account' });
       return;
     }
@@ -1925,7 +1926,7 @@ function bindEvents() {
       const acc = currentSmsAccount(); if (!acc) { toast('请点右上角「+ 添加账号」，输手机号收验证码即可', 'err'); return; }
       t.disabled = true;
       try {
-        const res = await api('/api/account/sms/send', { method: 'POST', body: { account_id: acc.id, channel: STATE.smsChannel || 'native' } });
+        const res = await api('/api/account/sms/send', { method: 'POST', body: { account_id: acc.id, channel: STATE.smsChannel || 'isolated' } });
         STATE.smsError = ''; STATE.smsSentPhone = res.phone || acc.phone; STATE.smsLastSend = Date.now();
         startSmsCountdown(60);
         const code = $('#sms-code'); if (code) code.focus();
@@ -1938,7 +1939,7 @@ function bindEvents() {
       if (!/^\d{6}$/.test(code)) { toast('请输入 6 位短信验证码', 'err'); return; }
       t.disabled = true;
       try {
-        const res = await api('/api/account/sms/login', { method: 'POST', body: { account_id: acc.id, code, channel: STATE.smsChannel || 'native' } });
+        const res = await api('/api/account/sms/login', { method: 'POST', body: { account_id: acc.id, code, channel: STATE.smsChannel || 'isolated' } });
         $('#sms-code').value = '';
         STATE.smsOpen = null;
         STATE.smsError = '';
