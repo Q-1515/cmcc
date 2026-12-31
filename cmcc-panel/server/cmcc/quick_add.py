@@ -78,10 +78,22 @@ def send_sms(phone):
 
 
 def _pending_of(phone):
-    pending = _PENDING.pop(phone, None)
-    if not isinstance(pending, dict) or time.time() - float(pending.get("ts") or 0) > PENDING_TTL:
+    """读取发码时缓存的通道与设备档案；不消费，登录成功后再清除。
+
+    这样验证码输错（213010/213007/223028）后重试时仍沿用同一通道与设备，
+    不会因为第一次失败丢掉 H5 通道标记而回落到原生默认设备。
+    """
+    pending = _PENDING.get(phone)
+    if not isinstance(pending, dict):
+        return None
+    if time.time() - float(pending.get("ts") or 0) > PENDING_TTL:
+        _PENDING.pop(phone, None)
         return None
     return pending
+
+
+def _clear_pending(phone):
+    _PENDING.pop(phone, None)
 
 
 def _save_account(db, phone, name, extra, app_token=""):
@@ -164,8 +176,8 @@ def _save_native(db, phone, code, name, params=None, dev_token=None):
         "params": result["params"],
         "dev_token": result.get("dev_token") or "",
         "login_region": {
-            "province": str(region.get("province") or protocol.DEFAULT_PROVINCE),
-            "city": str(region.get("city") or protocol.DEFAULT_CITY),
+            "province": str(region.get("province_code") or region.get("province") or protocol.DEFAULT_PROVINCE),
+            "city": str(region.get("city_code") or region.get("city") or protocol.DEFAULT_CITY),
         },
         "jwt": "",
         "need_sms": False,
@@ -191,10 +203,13 @@ def add_and_login(db, phone, code, name=None):
     dev_token = pending.get("dev_token") or (params or {}).get("dev_token") or None
     if pending.get("channel") == "h5":
         try:
-            return _save_native(db, phone, code, name, params=params, dev_token=dev_token)
-        except protocol.ProtocolError as exc:
-            if exc.code in ("213010", "213007"):
-                # 验证码本身有误，两个通道都不会通过，直接按 H5 报同一错误（含自动补发）
-                return _login_h5(db, phone, code, name=name)
-        return _login_h5(db, phone, code, name=name)
-    return _save_native(db, phone, code, name, params=params, dev_token=dev_token)
+            res = _save_native(db, phone, code, name, params=params, dev_token=dev_token)
+        except protocol.ProtocolError:
+            # 原生登录未成功（设备受限 / 风控 / 验证码错误等）时改走 H5 登录：
+            # 验证码错误会由 H5 流程给出明确提示并自动补发
+            res = _login_h5(db, phone, code, name=name)
+        _clear_pending(phone)
+        return res
+    res = _save_native(db, phone, code, name, params=params, dev_token=dev_token)
+    _clear_pending(phone)
+    return res

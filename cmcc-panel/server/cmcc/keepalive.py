@@ -221,9 +221,8 @@ def account_status(account):
         "no_kick_mode": False,
         "native_risk_until": cmcc.get("native_risk_until") or "",
         "native_risk_blocked": _risk_blocked(cmcc),
-        "device_isolated": bool(cmcc.get("device_isolated")),
-        "session_mode": "isolated" if cmcc.get("device_isolated") else (
-            "native" if cmcc.get("native_session_ok") else "h5"),
+        "device_isolated": False,
+        "session_mode": "native" if cmcc.get("native_session_ok") else "h5",
         "need_sms": bool(cmcc.get("need_sms")),
         "last_error": cmcc.get("last_error") or "",
         "sms_ready": bool(account.get("phone")),
@@ -267,7 +266,7 @@ def _check_sms_limit(cmcc):
     return None
 
 
-def send_sms(account_id=None, phone=None, channel="isolated"):
+def send_sms(account_id=None, phone=None, channel="native"):
     """发送短信验证码；默认走原生 App 通道（登录后可做全部任务）。"""
     account = _load_account(account_id=account_id, phone=phone)
     if not account:
@@ -282,33 +281,14 @@ def send_sms(account_id=None, phone=None, channel="isolated"):
     province, city = _region_of(cmcc)
     params = (cmcc.get("params") if isinstance(cmcc.get("params"), dict) else None) or protocol.load_device_profile()
     # 默认走原生 App 短信通道：登录后可解锁全部 60 项活动任务
-    channel = channel or "isolated"
+    channel = channel or "native"
+    if channel == "isolated":
+        raise protocol.ProtocolError("「独立设备登录」已关闭，请改用「原生 App 登录」或「纯网页登录」")
     try:
-        if channel == "isolated":
-            if _risk_blocked(cmcc):
-                raise protocol.ProtocolError(
-                    "移动风控冷却中：为避免加重风控，独立设备通道已暂停，请稍后再试或改用「纯网页」通道")
-            iso = cmcc.get("isolated_params")
-            if not isinstance(iso, dict) or not iso.get("dev_token"):
-                iso = protocol.isolated_device_params()
-                cmcc["isolated_params"] = iso
-            iso = dict(iso)
-            iso["prov"], iso["city"] = province, city
+        if channel == "native":
             try:
-                sent = protocol.send_code(phone, iso, province=province, city=city)
-            except protocol.ProtocolError as exc:
-                if exc.code not in ("223027", "220210"):
-                    raise
-                iso = protocol.isolated_device_params()
-                iso["prov"], iso["city"] = province, city
-                sent = protocol.send_code(phone, iso, province=province, city=city)
-            if isinstance(sent, dict) and sent.get("params"):
-                iso = dict(sent["params"])
-                cmcc["isolated_params"] = iso
-            cmcc["sms_channel"] = "isolated"
-        elif channel == "native":
-            try:
-                sent = protocol.send_code(phone, params, province=province, city=city)
+                sent = protocol.send_code(phone, params, province=province, city=city,
+                                          dev_token=cmcc.get("dev_token") or (params or {}).get("dev_token"))
             except protocol.ProtocolError as exc:
                 if exc.code not in ("223027", "220210"):
                     raise
@@ -320,7 +300,7 @@ def send_sms(account_id=None, phone=None, channel="isolated"):
             else:
                 if isinstance(sent, dict) and sent.get("params"):
                     cmcc["params"] = sent["params"]
-                    cmcc["dev_token"] = sent.get("dev_token") or ""
+                    cmcc["dev_token"] = sent.get("dev_token") or cmcc.get("dev_token") or ""
                 cmcc["sms_channel"] = "native"
         else:
             # 纯网页通道：模拟普通手机浏览器访问官方 H5 —— 不携带 App 内置风控 SDK
@@ -339,7 +319,8 @@ def send_sms(account_id=None, phone=None, channel="isolated"):
     extra["cmcc"] = cmcc
     _save_account(account["id"], extra=extra)
     return {"ok": True, "phone": phone, "cooldown": SMS_COOLDOWN,
-            "sent_today": cmcc["sms_day_count"]}
+            "sent_today": cmcc["sms_day_count"],
+            "channel": cmcc.get("sms_channel") or "native"}
 
 
 def _mint_with_fallback(app_token, phone, province, city, act_url, jwt, label):
@@ -621,7 +602,7 @@ def refresh_account(account_id=None, phone=None, *, force_autologin=False):
             "h5_biz_token": h5_tok, "account": account_status(refreshed)}
 
 
-def sms_login(account_id=None, phone=None, code=None, channel="isolated"):
+def sms_login(account_id=None, phone=None, code=None, channel="native"):
     """收一次验证码登录：默认走原生 App 短信登录（可做全部任务）。"""
     account = _load_account(account_id=account_id, phone=phone)
     if not account:
@@ -633,45 +614,18 @@ def sms_login(account_id=None, phone=None, code=None, channel="isolated"):
     province, city = _region_of(cmcc)
     params = (cmcc.get("params") if isinstance(cmcc.get("params"), dict) else None) or protocol.load_device_profile()
     # 默认走原生 App 短信通道：登录后可解锁全部 60 项活动任务
-    channel = channel or "isolated"
-
+    channel = channel or "native"
     if channel == "isolated":
-        iso = cmcc.get("isolated_params")
-        if not isinstance(iso, dict) or not iso.get("dev_token"):
-            raise protocol.ProtocolError("独立设备档案未就绪，请先点「发送验证码」生成")
-        if _risk_blocked(cmcc):
-            raise protocol.ProtocolError(
-                "移动风控冷却中：请等待约 30 分钟后再试，或先改用「纯网页」通道")
-        iso = dict(iso)
-        iso["prov"], iso["city"] = province, city
-        try:
-            result = protocol.login(phone, code, iso, dev_token=iso.get("dev_token"),
-                                    province=province, city=city)
-        except protocol.ProtocolError as exc:
-            if exc.code in ("214100", "220210"):
-                _mark_risk(cmcc, exc.code)
-                extra["cmcc"] = cmcc
-                _save_account(account["id"], extra=extra)
-                raise protocol.ProtocolError(
-                    "移动风控拦截（%s）：独立设备登录已暂停约 30 分钟，"
-                    "请先在手机 App 正常使用一段时间，或改用「纯网页」通道" % exc.code) from None
-            raise
-        app_token = result["app_token"]
-        region = result.get("login_region") or {}
-        cmcc.update({
-            "params": result["params"],
-            "isolated_params": iso,
-            "dev_token": result.get("dev_token") or iso.get("dev_token") or "",
-            "device_isolated": True,
-            "login_region": {"province": str(region.get("province") or province),
-                             "city": str(region.get("city") or city)},
-            "jwt": "", "need_sms": False, "last_error": "", "sms_channel": "isolated",
-        })
-        extra["cmcc"] = cmcc
-        _save_account(account["id"], app_token=app_token, session_token="", extra=extra)
-        steps = ["独立设备会话已建立（与手机 App 并存，不顶号；全部活动已解锁）"]
-    elif channel == "native":
-        dev_token = cmcc.get("dev_token") or (params or {}).get("dev_token") or None
+        raise protocol.ProtocolError("「独立设备登录」已关闭，请改用「原生 App 登录」或「纯网页登录」")
+    # 原生发码时若 App 设备受限（223027/220210），发码已自动降级为纯网页通道；
+    # 此时登录必须沿用发码通道，否则拿网页发的验证码去走原生登录会再次被设备上限拦下。
+    effective = channel
+    if (channel == "native" and cmcc.get("sms_channel") == "h5"
+            and time.time() - float(cmcc.get("last_sms_ts") or 0) <= 15 * 60):
+        effective = "h5"
+
+    if effective == "native":
+        dev_token = (params or {}).get("dev_token") or cmcc.get("dev_token") or None
         result = protocol.login(phone, code, params, dev_token=dev_token,
                                 province=province, city=city)
         app_token = result["app_token"]
@@ -679,8 +633,8 @@ def sms_login(account_id=None, phone=None, code=None, channel="isolated"):
         cmcc.update({
             "params": result["params"],
             "dev_token": result.get("dev_token") or "",
-            "login_region": {"province": str(region.get("province") or province),
-                             "city": str(region.get("city") or city)},
+            "login_region": {"province": str(region.get("province_code") or region.get("province") or province),
+                             "city": str(region.get("city_code") or region.get("city") or city)},
             "jwt": "", "need_sms": False, "last_error": "",
             "native_session_ok": True, "device_isolated": False,
             "sms_channel": "native",
@@ -691,7 +645,7 @@ def sms_login(account_id=None, phone=None, code=None, channel="isolated"):
     else:
         # H5 发码不受 App 设备号码上限限制；登录时优先用同一验证码尝试原生会话，解锁全部活动
         try:
-            dev_token = cmcc.get("dev_token") or (params or {}).get("dev_token") or None
+            dev_token = (params or {}).get("dev_token") or cmcc.get("dev_token") or None
             native_result = protocol.login(phone, code, params, dev_token=dev_token,
                                            province=province, city=city)
         except protocol.ProtocolError:
@@ -702,8 +656,8 @@ def sms_login(account_id=None, phone=None, code=None, channel="isolated"):
             cmcc.update({
                 "params": native_result["params"],
                 "dev_token": native_result.get("dev_token") or "",
-                "login_region": {"province": str(region.get("province") or province),
-                                 "city": str(region.get("city") or city)},
+                "login_region": {"province": str(region.get("province_code") or region.get("province") or province),
+                                 "city": str(region.get("city_code") or region.get("city") or city)},
                 "jwt": "", "need_sms": False, "last_error": "",
                 "native_session_ok": True, "device_isolated": False,
                 "sms_channel": "native",

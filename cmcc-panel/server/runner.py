@@ -336,8 +336,11 @@ def cron_next(expr, start=None):
 
 def _orphan_pids(needle):
     """找上次面板遗留的子进程：命令行含 needle 且环境带 PANEL_RUN=1（手动跑的不带，不会被误杀）。"""
+    proc = Path("/proc")
+    if not proc.is_dir():
+        return []  # Windows / macOS 本地调试：无 /proc，跳过孤儿回收
     found = []
-    for entry in Path("/proc").iterdir():
+    for entry in proc.iterdir():
         if not entry.name.isdigit():
             continue
         pid = int(entry.name)

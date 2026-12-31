@@ -334,19 +334,28 @@ def _require_success(result, stage):
         "213007": "验证码错误次数过多，请重新发送",
         "214257": "短信发送过于频繁，请稍后再试",
         "223027": "该 App 设备近期登录号码数已达上限，将自动改用网页短信通道",
-        "223028": "号码认证凭据缺失或已失效",
+        "223028": "验证码无效或已过期，请重新发送获取新验证码",
         "214100": "移动风控拦截（疑似风险需人工验证），请间隔 30 分钟以上再试",
-        "220210": "设备档案被服务端拒收，请改用「纯网页」通道或稍后重试",
-        "214102": "一键登录票据暂不可用",
-        "214103": "免密一键登录被服务端风控拦截（服务器端无法完成活体校验），请改用短信验证码登录",
+        "220210": "当前用户非停机用户（uamstatelogin 状态探测的正常返回，并非设备被拒），请检查验证码或改用「纯网页」通道",
+        "214102": "设备指纹校验未通过或触发风险登录验证（imei 与 devToken 不匹配时常见），请重新导入当前设备抓包，或改用「纯网页」通道",
+        "214103": "账号近期登录过于频繁，已被服务端风控拦截，请暂停操作 30 分钟以上再试（或按手机 App 提示完成人脸识别）",
+        "219999": "设备密钥（xk）无效或已过期，请重新导入当前版本 App 的抓包档案",
+        "950102": "请求签名校验失败（x-sign 不匹配），请重新导入当前设备抓包档案",
     }
     hint = hints.get(code, "服务端未接受请求")
     raise ProtocolError("%s失败（retCode=%s）：%s" % (stage, safe_code, hint), safe_code)
 
 
 def _ua_sms(params=None):
-    p=params or {}
-    return "okhttp/3.14.9 ChinaMobile/%s (Linux; Android %s; %s)" % (p.get("cv") or "12.5.9", p.get("sv") or "17", p.get("sn") or "PGEM10")
+    p = params or {}
+    cv = p.get("cv") or "12.5.9"
+    sv = p.get("sv") or "17"
+    sn = p.get("sn") or "PGEM10"
+    platform = " ".join(str(p.get(k) or "") for k in ("sb", "sn", "os", "platform")).lower()
+    if "iphone" in platform or "ipad" in platform or "ios" in platform:
+        model = "iPad" if "ipad" in platform else "iPhone"
+        return "okhttp/3.14.9 ChinaMobile/%s (%s; iOS %s; Scale/3.00)" % (cv, model, sv)
+    return "okhttp/3.14.9 ChinaMobile/%s (Linux; Android %s; %s)" % (cv, sv, sn)
 
 
 def _signed(url, body, *, sms=False, x_time=None, x_nonce=None, session_id="null", params=None):
@@ -504,7 +513,7 @@ def _sms_body(params=None, *, province=None, city=None,
                          dev_token=dev_token, device_t=device_t, login_cookie=login_cookie)
 
 
-def send_code(phone, params=None, *, province=None, city=None):
+def send_code(phone, params=None, *, province=None, city=None, dev_token=None):
     """发送登录短信；优先复用首次抓包保存的真实设备档案，其次按手机号派生独立设备。
 
     返回本次实际使用的 params / dev_token，供后续 login 保持一致。
@@ -519,8 +528,8 @@ def send_code(phone, params=None, *, province=None, city=None):
         for key in ("appKey", "baseFrameVersion", "componentID", "componentVersion"):
             body.pop(key, None)
         body["reqBody"] = {"cellNum": phone, "channelId": "1", "pageUrl": "CF00400"}
+        body["t"] = ""  # 真实抓包 sendMsgLoginNew 的 t 恒为空串
         headers, encrypted = _signed(url, body, sms=True, params=used)
-        if used.get("login_cookie"): headers["Cookie"] = used["login_cookie"]
         response = _request("POST", url, headers, encrypted, sms=True, stage="短信发送")
         result = decrypt_response_body(response.content)
         if str(result.get("retCode")) != "223027" or attempt == 1:
@@ -528,9 +537,13 @@ def send_code(phone, params=None, *, province=None, city=None):
         # 设备短信登录号码数已达上限：换一台全新设备再试一次
         used, _ = derive_device(phone, salt=str(int(time.time() * 1000)) + str(random.randint(1000, 9999)))
     _require_success(result, "短信发送")
-    dev = used.get("dev_token") or DEFAULT_DEV_TOKEN
+    # dev_token 必须沿用本次发码设备自己的，不能回落到内置默认值，否则后续
+    # 登录会出现「imei 属于真实设备、devToken 属于内置设备」的错配（retCode=214102）
+    dev = dev_token or used.get("dev_token") or DEFAULT_DEV_TOKEN
+    out_params = _sms_body(used, province=province, city=city, dev_token=dev)
+    out_params["dev_token"] = dev
     return {"ok": True, "retCode": "000000", "status": response.status_code,
-            "params": copy.deepcopy(used),
+            "params": out_params,
             "dev_token": dev}
 
 
@@ -551,42 +564,30 @@ def login(phone, code, params=None, dev_token=None, *, province=None, city=None)
             dev_token = dev_token or derived_dev
     dev = dev_token or (params or {}).get("dev_token") or DEFAULT_DEV_TOKEN
     imei = (params or {}).get("imei") or DEFAULT_DEVICE_PARAMS["imei"]
-    attempts = (
-        (SMS_BASE + "/uamthreenetworklogin/login",
-         {"cellNum": cell, "channelId": "1", "devToken": dev, "imei": imei,
-          "pageUrl": "CF00400", "sendSmsFlag": "0", "verifyCode": code}, ""),
-        (SMS_BASE + "/uamstatelogin/login",
-         {"cellNum": cell, "channelId": "1", "pageUrl": "CF00400", "sendSmsFlag": "0"}, code),
-    )
-    last_error = None
-    for url, req_body, t_value in attempts:
-        body = _sms_body(params, province=province, city=city)
-        body["reqBody"] = req_body
-        body["t"] = t_value or body.get("t") or ""
-        headers, encrypted = _signed(url, body, sms=True, params=params)
-        if (params or {}).get("login_cookie"): headers["Cookie"] = params["login_cookie"]
-        response = _request("POST", url, headers, encrypted, sms=True, stage="短信登录")
-        try:
-            result = decrypt_response_body(response.content)
-            _require_success(result, "短信登录")
-        except ProtocolError as exc:
-            last_error = exc
-            if exc.code in ("213010", "213007"):
-                raise
-            continue
-        token = app_token_from_cookies(response.headers)
-        if not token:
-            last_error = ProtocolError("短信登录未返回完整的登录会话")
-            continue
-        try:
-            region = native_login_region(result.get("rspBody"))
-        except ValueError:
-            region = {"province": str(province or body.get("prov") or DEFAULT_PROVINCE),
-                      "city": str(city or body.get("city") or DEFAULT_CITY)}
-        clean = _sms_body(params, province=province, city=city,
-                          dev_token=dev, login_cookie=token)
-        clean["reqBody"] = {"channelId": "1", "imei": imei,
-                            "pageUrl": "CF00400", "sendSmsFlag": "0"}
-        return {"ok": True, "app_token": token, "params": clean,
-                "login_region": region, "dev_token": dev}
-    raise last_error or ProtocolError("短信登录未成功")
+    # 只调用真正的短信登录接口 uamthreenetworklogin；uamstatelogin 只是状态探测
+    # （正常用户固定返回 220210「非停机用户」），把它当兜底只会多发一次请求并
+    # 用 220210 覆盖真实的登录错误。
+    url = SMS_BASE + "/uamthreenetworklogin/login"
+    body = _sms_body(params, province=province, city=city)
+    body["reqBody"] = {"cellNum": cell, "channelId": "1", "devToken": dev, "imei": imei,
+                       "pageUrl": "CF00400", "sendSmsFlag": "0", "verifyCode": code}
+    body["t"] = ""
+    headers, encrypted = _signed(url, body, sms=True, params=params)
+    response = _request("POST", url, headers, encrypted, sms=True, stage="短信登录")
+    result = decrypt_response_body(response.content)
+    _require_success(result, "短信登录")
+    token = app_token_from_cookies(response.headers)
+    if not token:
+        raise ProtocolError("短信登录未返回完整的登录会话")
+    try:
+        region = native_login_region(result.get("rspBody"))
+    except ValueError:
+        region = {"province": str(province or body.get("prov") or DEFAULT_PROVINCE),
+                  "city": str(city or body.get("city") or DEFAULT_CITY)}
+    clean = _sms_body(params, province=province, city=city,
+                      dev_token=dev, login_cookie=token)
+    clean["dev_token"] = dev
+    clean["reqBody"] = {"channelId": "1", "imei": imei,
+                        "pageUrl": "CF00400", "sendSmsFlag": "0"}
+    return {"ok": True, "app_token": token, "params": clean,
+            "login_region": region, "dev_token": dev}

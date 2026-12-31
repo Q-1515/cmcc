@@ -142,7 +142,7 @@ const STATE = {
   workScope: 'account', feedScope: 'account',
   view: 'home', feedTab: 'runs', meTab: 'account',
   taskSearch: '', taskState: 'all', taskGroup: 'all', openGroups: new Set(),
-  smsOpen: undefined, addAccountOpen: false, smsChannel: 'isolated', activateMode: 'sms', syncFile: null,
+  smsOpen: undefined, addAccountOpen: false, smsChannel: 'native', activateMode: 'sms', syncFile: null,
   smsError: '', smsSentPhone: '', smsLastSend: 0,
   qaCountdown: 0, qaTimer: null, qaError: '', qaSentPhone: '',
   prizeSummary: null, nativePending: 0,
@@ -520,7 +520,7 @@ function assetPanel() {
     const exp = Number(st.h5_expire_at);
     if (exp > 1e12) leftMin = Math.max(0, Math.round((exp - (Date.now() + STATE.offsetMs)) / 60000));
   }
-  const mode = st.session_mode === 'isolated' ? '独立设备会话' : st.session_mode === 'native' ? '原生会话' : '网页会话';
+  const mode = st.session_mode === 'native' ? '原生会话' : '网页会话';
   const loginCls = st.keepalive_ok && !st.need_sms ? 'ok' : 'warn';
   const loginTxt = st.keepalive_ok && !st.need_sms ? '登录正常' : (st.need_sms ? '需要重新验证' : '待激活');
   const riskTxt = st.native_risk_blocked ? '风控冷却中' : '';
@@ -538,7 +538,7 @@ function assetPanel() {
         <div class="asset-k"><span>登录健康</span><span class="badge ${loginCls}">${loginTxt}</span></div>
         <div class="health-line"><span>会话方式</span><b>${mode}</b></div>
         <div class="health-line"><span>网页票据</span><b>${leftMin != null ? (leftMin > 0 ? '剩余 ' + leftMin + ' 分钟' : '已过期') : '—'}</b></div>
-        <div class="health-line"><span>独立设备</span><b>${st.device_isolated ? '已激活' : (riskTxt || '未激活')}</b></div>
+        <div class="health-line"><span>风控状态</span><b>${riskTxt || '正常'}</b></div>
       </div>
     </div>
   </div>`;
@@ -911,7 +911,7 @@ function meAccount() {
         <span class="acct-avatar lg">${esc((a.name || '主').slice(0, 1))}</span>
         <div class="acct-info">
           <b>${esc(a.name || '主号')} <span class="acct-phone">${maskPhone(a.phone)}</span>${active && accs.length > 1 ? '<i class="scope-tag">当前</i>' : ''}</b>
-          <small>${prov ? esc(prov) + ' · ' : ''}${st.session_mode === 'synced_app' ? '手机同步会话 · ' : (st.device_isolated ? '独立设备会话 · ' : (st.native_session_ok ? '原生会话 · ' : '网页会话 · '))}${healthy ? '上次续期 ' + fmtTime(st.keepalive_at) : (st.need_sms ? '需要短信验证码恢复' : '等待验证码激活')}</small>
+          <small>${prov ? esc(prov) + ' · ' : ''}${st.session_mode === 'synced_app' ? '手机同步会话 · ' : (st.native_session_ok ? '原生会话 · ' : '网页会话 · ')}${healthy ? '上次续期 ' + fmtTime(st.keepalive_at) : (st.need_sms ? '需要短信验证码恢复' : '等待验证码激活')}</small>
         </div>
         <span class="badge ${healthy ? 'ok' : 'warn'}">${healthy ? '自动运行中' : '待激活'}</span>
       </div>
@@ -970,7 +970,6 @@ function meAccount() {
           <div class="sms-line">
             <span class="sms-phone">登录方式</span>
             <select id="sms-channel" class="input">
-              <option value="isolated" ${STATE.smsChannel === 'isolated' ? 'selected' : ''}>独立设备登录（推荐 · 不顶号 · 全部 60 项任务）</option>
               <option value="native" ${STATE.smsChannel === 'native' ? 'selected' : ''}>原生 App 登录（全部 60 项任务）</option>
               <option value="h5" ${STATE.smsChannel === 'h5' ? 'selected' : ''}>纯网页登录（不顶号 · 仅网页类活动）</option>
             </select>
@@ -1775,7 +1774,7 @@ function bindEvents() {
     if (t.closest('[data-act="activate-native"]')) {
       const acc = currentAccount() || (STATE.accounts || [])[0];
       STATE.smsOpen = acc ? acc.id : '';
-      STATE.smsChannel = 'isolated';
+      STATE.smsChannel = 'native';
       go('me', { mt: 'account' });
       return;
     }
@@ -1807,7 +1806,7 @@ function bindEvents() {
         const acc = STATE.accounts.find((a) => a.id === aid);
         const status = (STATE.account_status || []).find((s) => s.id === aid) || {};
         if (acc && status.keepalive_ok && !status.need_sms) {
-          toast(status.device_isolated ? '独立设备会话运行中，无需重复激活' : '短信验证码登录后即可执行全部活动任务', 'ok');
+          toast('短信验证码登录后即可执行全部活动任务', 'ok');
         }
         const code = $('#sms-code'); if (code) setTimeout(() => code.focus(), 50);
       }
@@ -1926,8 +1925,13 @@ function bindEvents() {
       const acc = currentSmsAccount(); if (!acc) { toast('请点右上角「+ 添加账号」，输手机号收验证码即可', 'err'); return; }
       t.disabled = true;
       try {
-        const res = await api('/api/account/sms/send', { method: 'POST', body: { account_id: acc.id, channel: STATE.smsChannel || 'isolated' } });
+        const res = await api('/api/account/sms/send', { method: 'POST', body: { account_id: acc.id, channel: STATE.smsChannel || 'native' } });
         STATE.smsError = ''; STATE.smsSentPhone = res.phone || acc.phone; STATE.smsLastSend = Date.now();
+        if (res.channel && res.channel !== STATE.smsChannel) {
+          STATE.smsChannel = res.channel;
+          const sel = $('#sms-channel'); if (sel) sel.value = res.channel;
+          toast('原生 App 设备通道受限，已自动改用「纯网页登录」通道发码', 'ok');
+        }
         startSmsCountdown(60);
         const code = $('#sms-code'); if (code) code.focus();
       } catch (err) { STATE.smsError = err.message; updateSmsStatus(); toast(err.message, 'err'); t.disabled = false; }
@@ -1939,7 +1943,7 @@ function bindEvents() {
       if (!/^\d{6}$/.test(code)) { toast('请输入 6 位短信验证码', 'err'); return; }
       t.disabled = true;
       try {
-        const res = await api('/api/account/sms/login', { method: 'POST', body: { account_id: acc.id, code, channel: STATE.smsChannel || 'isolated' } });
+        const res = await api('/api/account/sms/login', { method: 'POST', body: { account_id: acc.id, code, channel: STATE.smsChannel || 'native' } });
         $('#sms-code').value = '';
         STATE.smsOpen = null;
         STATE.smsError = '';
