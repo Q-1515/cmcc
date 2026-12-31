@@ -112,6 +112,7 @@ def extract(text):
                                 tokens.append((pos, val))
                 except Exception:
                     pass
+                host = urlsplit(url).hostname or ""
                 for h in req.get("headers") or []:
                     hn = str(h.get("name") or "").lower()
                     hv = str(h.get("value") or "")
@@ -119,6 +120,8 @@ def extract(text):
                         tokens.append((pos + 1, hv))
                     if hn in ("cookie", "set-cookie"):
                         _parse_cookie_str(hv, found)
+                        if host == "dev.coc.10086.cn" and hn == "cookie" and hv:
+                            found["cookie_coc"] = hv
                         if "coc3_ticket=" in hv and "coc3" in found:
                             pass
                 pd = (req.get("postData") or {}).get("text") or ""
@@ -338,6 +341,20 @@ def import_session(account_id, content=None, content_b64=None, filename=""):
         device_steps.append("已保存手机 App 真实设备档案：只需抓包一次，后续掉线、续期和新增账号用验证码登录即可")
 
     t_list, j_list, cookies = extract(text)
+    if cookies.get("cookie_coc"):
+        try:
+            cfg_path = keepalive.DATA_DIR / "cmcc" / "config.json"
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
+            if not isinstance(cfg, dict):
+                cfg = {}
+            cfg["cookie_coc"] = cookies["cookie_coc"]
+            cfg_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = cfg_path.with_suffix(".json.tmp")
+            tmp.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+            tmp.replace(cfg_path)
+            device_steps.append("已从抓包导入 cookie_coc（dev.coc.10086.cn）")
+        except Exception:
+            pass
     if not t_list:
         if device_steps:
             return {"ok": True, "device_only": True, "steps": device_steps + [
