@@ -106,8 +106,9 @@ def _cmcc_of(account):
 
 def _region_of(cmcc):
     region = cmcc.get("login_region") if isinstance(cmcc.get("login_region"), dict) else {}
-    province = str(region.get("province") or cmcc.get("province") or protocol.DEFAULT_PROVINCE)
-    city = str(region.get("city") or cmcc.get("city") or protocol.DEFAULT_CITY)
+    params = cmcc.get("params") if isinstance(cmcc.get("params"), dict) else {}
+    province = str(region.get("province") or cmcc.get("province") or params.get("prov") or protocol.DEFAULT_PROVINCE)
+    city = str(region.get("city") or cmcc.get("city") or params.get("city") or protocol.DEFAULT_CITY)
     return province, city
 
 
@@ -229,7 +230,8 @@ def account_status(account):
     }
 
 
-RISK_COOLDOWN = 30 * 60  # 触发移动风控后的冷却时间，避免继续重试加重风控
+RISK_COOLDOWN = {"220210": 6*3600, "214100": 2*3600, "214103": 24*3600, "233031": 600}
+RISK_COOLDOWN_DEFAULT = 30 * 60
 
 
 def _risk_blocked(cmcc):
@@ -240,7 +242,7 @@ def _risk_blocked(cmcc):
 
 
 def _mark_risk(cmcc, code):
-    cmcc["native_risk_until"] = time.time() + RISK_COOLDOWN
+    cmcc["native_risk_until"] = time.time() + RISK_COOLDOWN.get(str(code), RISK_COOLDOWN_DEFAULT)
     cmcc["native_risk_code"] = str(code or "")
 
 

@@ -333,6 +333,7 @@ def import_session(account_id, content=None, content_b64=None, filename=""):
             "device_t": profile["device_t"] or saved.get("device_t") or "",
             "login_cookie": profile["login_cookie"] or saved.get("login_cookie") or "",
             "profile_source": "captured",
+            "login_region": {"province": str(saved.get("prov") or province), "city": str(saved.get("city") or city)},
             "device_isolated": False,
             "native_risk_until": 0,
         })

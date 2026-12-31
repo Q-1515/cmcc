@@ -181,10 +181,10 @@ def device_params(params=None, *, province=None, city=None,
             body["reqBody"] = copy.deepcopy(req)
     else:
         body["reqBody"] = {}
-    body["prov"] = str(province or body.get("prov") or DEFAULT_PROVINCE)
-    body["city"] = str(city or body.get("city") or DEFAULT_CITY)
+    body["prov"] = str((body.get("prov") if province in (None, DEFAULT_PROVINCE) and body.get("prov") else province) or DEFAULT_PROVINCE)
+    body["city"] = str((body.get("city") if city in (None, DEFAULT_CITY) and body.get("city") else city) or DEFAULT_CITY)
     body["tel"] = "99999999999"
-    body["t"] = device_t or (params or {}).get("t") or ""
+    body["t"] = device_t or (params or {}).get("device_t") or (params or {}).get("t") or ""
     if dev_token or (params or {}).get("dev_token"):
         body["dev_token"] = dev_token or (params or {}).get("dev_token")
     if login_cookie or (params or {}).get("login_cookie"):
@@ -344,7 +344,12 @@ def _require_success(result, stage):
     raise ProtocolError("%s失败（retCode=%s）：%s" % (stage, safe_code, hint), safe_code)
 
 
-def _signed(url, body, *, sms=False, x_time=None, x_nonce=None, session_id="null"):
+def _ua_sms(params=None):
+    p=params or {}
+    return "okhttp/3.14.9 ChinaMobile/%s (Linux; Android %s; %s)" % (p.get("cv") or "12.5.9", p.get("sv") or "17", p.get("sn") or "PGEM10")
+
+
+def _signed(url, body, *, sms=False, x_time=None, x_nonce=None, session_id="null", params=None):
     text = json.dumps(body, ensure_ascii=False, separators=(",", ":"))
     x_time = x_time or str(int(time.time() * 1000))
     x_nonce = x_nonce or str(random.randrange(10000000, 99999999) if sms else random.randint(10000000, 99999999))
@@ -359,7 +364,7 @@ def _signed(url, body, *, sms=False, x_time=None, x_nonce=None, session_id="null
         "xs": hashlib.md5((url + "_" + text + CRYPT["SIGN_SALT"]).encode()).hexdigest(),
         "x-token": token,
         "x-sign": hashlib.md5((token + "_" + x_time + "_" + x_nonce + "_" + session_id).encode()).hexdigest(),
-        "User-Agent": UA_SMS if sms else UA_NATIVE,
+        "User-Agent": _ua_sms(params) if sms else UA_NATIVE,
     }
     if sms:
         headers.update({"Accept-Encoding": "gzip", "Connection": "Keep-Alive"})
@@ -514,7 +519,8 @@ def send_code(phone, params=None, *, province=None, city=None):
         for key in ("appKey", "baseFrameVersion", "componentID", "componentVersion"):
             body.pop(key, None)
         body["reqBody"] = {"cellNum": phone, "channelId": "1", "pageUrl": "CF00400"}
-        headers, encrypted = _signed(url, body, sms=True)
+        headers, encrypted = _signed(url, body, sms=True, params=used)
+        if used.get("login_cookie"): headers["Cookie"] = used["login_cookie"]
         response = _request("POST", url, headers, encrypted, sms=True, stage="短信发送")
         result = decrypt_response_body(response.content)
         if str(result.get("retCode")) != "223027" or attempt == 1:
@@ -524,7 +530,7 @@ def send_code(phone, params=None, *, province=None, city=None):
     _require_success(result, "短信发送")
     dev = used.get("dev_token") or DEFAULT_DEV_TOKEN
     return {"ok": True, "retCode": "000000", "status": response.status_code,
-            "params": _sms_body(used, province=province, city=city, dev_token=dev),
+            "params": copy.deepcopy(used),
             "dev_token": dev}
 
 
@@ -556,8 +562,9 @@ def login(phone, code, params=None, dev_token=None, *, province=None, city=None)
     for url, req_body, t_value in attempts:
         body = _sms_body(params, province=province, city=city)
         body["reqBody"] = req_body
-        body["t"] = t_value
-        headers, encrypted = _signed(url, body, sms=True)
+        body["t"] = t_value or body.get("t") or ""
+        headers, encrypted = _signed(url, body, sms=True, params=params)
+        if (params or {}).get("login_cookie"): headers["Cookie"] = params["login_cookie"]
         response = _request("POST", url, headers, encrypted, sms=True, stage="短信登录")
         try:
             result = decrypt_response_body(response.content)
