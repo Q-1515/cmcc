@@ -541,7 +541,7 @@ def login(phone, code, params=None, dev_token=None, *, province=None, city=None)
     if not re.fullmatch(r"\d{6}", code):
         raise ProtocolError("短信验证码应为 6 位数字")
     timestamp = time.strftime("%Y%m%d%H%M%S", time.gmtime(time.time() + 8 * 3600))
-    cell = _rsa("leaddon" + phone + timestamp)
+    cell = _rsa("leadeon" + phone + timestamp)
     if params is None:
         params = load_device_profile()
         if params:
