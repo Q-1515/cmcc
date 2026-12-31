@@ -80,7 +80,7 @@ MASK = "••••"
 SECRET_FIELDS = (
     "api_token", "notify_serverchan_key", "notify_bark_url",
     "notify_dingtalk_secret", "notify_feishu_secret", "notify_telegram_token",
-    "notify_pushplus_token", "notify_wxpusher_token", "notify_smtp_pass",
+    "notify_pushplus_token", "notify_pushme_key", "notify_wxpusher_token", "notify_smtp_pass",
     "notify_webhook_headers", "serverchan_sendkey", "bark_url",
 )
 

@@ -1,5 +1,5 @@
 """全渠道消息推送中心：Server酱 / Bark / 企业微信 / 钉钉 / 飞书 / Telegram /
-PushPlus / WxPusher / SMTP 邮件 / 自定义 Webhook + 站内通知 + 浏览器通知。"""
+PushPlus / PushMe / WxPusher / SMTP 邮件 / 自定义 Webhook + 站内通知 + 浏览器通知。"""
 
 import base64
 import concurrent.futures
@@ -44,6 +44,10 @@ CHANNELS = [
     {"id": "pushplus", "name": "PushPlus", "icon": "bell", "desc": "微信公众号 / 企业微信 / 邮件聚合推送",
      "fields": [("notify_pushplus_token", "Token", "pushplus 官网获取"),
                 ("notify_pushplus_topic", "群组编码（可选）", "留空为单人推送")]},
+    {"id": "pushme", "name": "PushMe", "icon": "bell", "desc": "Android 轻量推送 App，装 App 获取 push_key 即可",
+     "fields": [("notify_pushme_key", "push_key", "PushMe App 里获取"),
+                ("notify_pushme_url", "服务地址（可选）", "留空用官方 https://push.i-i.me/"),
+                ("notify_pushme_group", "消息分组（可选）", "留空为移动活动助手")]},
     {"id": "wxpusher", "name": "WxPusher", "icon": "bell", "desc": "微信实时推送，支持多人 UID",
      "fields": [("notify_wxpusher_token", "应用 Token", "AT_…"),
                 ("notify_wxpusher_uids", "用户 UID（逗号分隔）", "UID_…,UID_…")]},
@@ -180,6 +184,22 @@ def _send_one(channel_id, title, body, settings):
         if topic:
             payload["topic"] = topic
         _post_json("https://www.pushplus.plus/send", payload)
+        return "已送达"
+
+    if channel_id == "pushme":
+        url = cfg("notify_pushme_url") or "https://push.i-i.me/"
+        group = cfg("notify_pushme_group") or "移动活动助手"
+        data = urllib.parse.urlencode({
+            "push_key": cfg("notify_pushme_key"),
+            "title": f"{title}[#{group}]",
+            "content": body,
+            "type": "text",
+        }).encode("utf-8")
+        req = urllib.request.Request(url, data=data)
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            raw = resp.read(2048).decode("utf-8", "replace")
+            if resp.status >= 400:
+                raise RuntimeError(raw[:180])
         return "已送达"
 
     if channel_id == "wxpusher":
