@@ -267,7 +267,7 @@ def _check_sms_limit(cmcc):
     return None
 
 
-def send_sms(account_id=None, phone=None, channel="native"):
+def send_sms(account_id=None, phone=None, channel="isolated"):
     """发送短信验证码；默认走原生 App 通道（登录后可做全部任务）。"""
     account = _load_account(account_id=account_id, phone=phone)
     if not account:
@@ -282,7 +282,7 @@ def send_sms(account_id=None, phone=None, channel="native"):
     province, city = _region_of(cmcc)
     params = (cmcc.get("params") if isinstance(cmcc.get("params"), dict) else None) or protocol.load_device_profile()
     # 默认走原生 App 短信通道：登录后可解锁全部 60 项活动任务
-    channel = channel or "native"
+    channel = channel or "isolated"
     try:
         if channel == "isolated":
             if _risk_blocked(cmcc):
@@ -614,7 +614,7 @@ def refresh_account(account_id=None, phone=None, *, force_autologin=False):
             "h5_biz_token": h5_tok, "account": account_status(refreshed)}
 
 
-def sms_login(account_id=None, phone=None, code=None, channel="native"):
+def sms_login(account_id=None, phone=None, code=None, channel="isolated"):
     """收一次验证码登录：默认走原生 App 短信登录（可做全部任务）。"""
     account = _load_account(account_id=account_id, phone=phone)
     if not account:
@@ -626,7 +626,7 @@ def sms_login(account_id=None, phone=None, code=None, channel="native"):
     province, city = _region_of(cmcc)
     params = (cmcc.get("params") if isinstance(cmcc.get("params"), dict) else None) or protocol.load_device_profile()
     # 默认走原生 App 短信通道：登录后可解锁全部 60 项活动任务
-    channel = channel or "native"
+    channel = channel or "isolated"
 
     if channel == "isolated":
         iso = cmcc.get("isolated_params")
