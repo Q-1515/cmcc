@@ -149,9 +149,12 @@ def sync_external_configs(account):
     jwt = cmcc.get("jwt") or ""
     province, city = _region_of(cmcc)
     updated = 0
-    for cfg_path in EXTERNAL_DIR.glob("*/config.json"):
+    for sub in sorted(EXTERNAL_DIR.iterdir()):
+        if not sub.is_dir():
+            continue
+        cfg_path = sub / "config.json"
         try:
-            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.is_file() else {}
             if not isinstance(cfg, dict):
                 continue
             cfg.update({"app_token": app_token, "phone": phone,
